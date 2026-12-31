@@ -35,6 +35,7 @@ test('real browser: citizen records, identity, accessible navigation, scoped ins
  await expect(page.locator('.pvc-front')).toContainText('1000 0000 0000 0008');
  await page.getByRole('button',{name:'Switch to dark mode'}).click();
  await expect(page.locator('html')).toHaveAttribute('data-theme','dark');
+ await expect(page.getByRole('heading',{name:'Digital identity'})).toHaveCSS('color','rgb(230, 240, 239)');
  await expect(page.getByRole('button',{name:'Switch to light mode'})).toBeFocused();
  await page.screenshot({path:testInfo.outputPath('04-identity-dark.png')});
  await page.getByRole('button',{name:'Sign out',exact:true}).click();

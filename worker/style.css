@@ -67,3 +67,6 @@
 :where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #136c63;outline-offset:3px}
 [data-theme="dark"] :where(button,a,input,select,textarea,summary):focus-visible{outline-color:#c7f0ab}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}
+/* Explicitly restore foreground tokens on the theme and the dashboard heading. */
+:root[data-theme="dark"]{color:var(--ink);background:var(--paper)}
+[data-theme="dark"] .dash-main,[data-theme="dark"] .dash-title h1{color:var(--ink)}
