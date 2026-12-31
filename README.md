@@ -76,7 +76,7 @@ A separately labeled current-workspace count is available only to the national p
 
 ## Connected intelligence and life-event workflows
 
-The Government portal now connects its scoped aggregate reports to a grounded **intelligence brief**, a hypothetical **education capacity simulator**, an actual owner-scoped **trust/data-quality review**, and an immutable fictional **country-policy configuration**. Citizen accounts have read-only **life tasks** derived from their own verified authoritative birth/death events and configured review dates. No real spending, automatic approvals, real notifications, diagnosis, asset transfer or broad personal disclosure occurs. The original registry and synthetic regional model remain separate.
+The Government portal now connects its scoped aggregate reports to a grounded **intelligence brief**, a hypothetical **education capacity simulator**, an actual owner-scoped **trust/data-quality review**, and a versioned fictional **country-policy configuration with a runtime sandbox preview**. Citizen accounts have read-only **life tasks** derived from their own verified authoritative birth/death events and configured review dates. No real spending, automatic approvals, real notifications, diagnosis, asset transfer or broad personal disclosure occurs. National demo planners can preview bounded fictional policy settings immediately, without rebuilding, but drafts are not saved or applied to active rules. The original registry and synthetic regional model remain separate.
 
 [Explore the five connected workflows and their safety boundaries](docs/intelligence-lifecycle.md).
 

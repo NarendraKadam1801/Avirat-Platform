@@ -13,6 +13,7 @@ function standalone(path,names) {
 const planning=standalone('worker/planning.js',['PLANNING_JURISDICTIONS','PLANNING_DOMAINS','planningReport']);
 const planningTools=standalone('worker/planning-tools.js',['simulateEducation','intelligenceBrief']);
 const country=standalone('worker/country-config.js',['countryConfiguration','countryList','countryInstitutionPermitted','countryJurisdictionContains']);
+const configPreview=standalone('worker/config-preview.js',['configurationPreview']);
 const lifeTasks=standalone('worker/life-tasks.js',['deriveLifeTasks']);
 const quality=standalone('worker/trust-quality.js',['trustQualityReport']);
-fs.writeFileSync('dist/server/index.js',prefix+planning+planningTools+country+lifeTasks+quality+read('worker/index.js'));
+fs.writeFileSync('dist/server/index.js',prefix+planning+planningTools+country+configPreview+lifeTasks+quality+read('worker/index.js'));

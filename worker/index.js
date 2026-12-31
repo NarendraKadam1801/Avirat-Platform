@@ -329,6 +329,15 @@ export default {async fetch(req,env){
    const available=countryList();
    return json({selected:ACTIVE_COUNTRY,available,previews:available.map(c=>countryConfiguration(c.id)),notice:"Country configurations are fictional policy examples. The comparison preview does not change credentials, active law, registry or authorized geography."});
  }
+ if(method==="POST"&&path==="/api/government/country-preview"){
+   requireRole(s,"government");
+   if(s.official.profile!=="national-planner"||s.official.jurisdiction!=="national")problem("The configuration sandbox requires the national planning appointment.",403);
+   const b=await readBody(req);
+   if(Object.keys(b).some(k=>!["baseCountry","draft"].includes(k))||typeof b.baseCountry!=="string")problem("Only a fictional base country and bounded configuration draft are accepted.");
+   let result;try{result=configurationPreview(countryConfiguration(b.baseCountry),b.draft);}catch(err){if(err instanceof RangeError)problem("Invalid fictional configuration draft.");throw err;}
+   // Ephemeral computation only: no draft, policy, registry, audit or account mutation.
+   return json({...result,scope:s.official,active:countrySummary()});
+ }
  if(method==="GET"&&path==="/api/citizen/life-tasks"){
    requireRole(s,"citizen");if(url.searchParams.size)problem("No alternate subject or task filter is permitted.");
    // Read only the exact subject's triggering event labels, not clinical/financial or other personal payloads.
