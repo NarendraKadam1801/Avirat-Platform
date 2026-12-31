@@ -1,6 +1,6 @@
 // Public identifier only, never a password, personal record, or authentication token.
 function identityQR(id) {
-  if (!/^(NID|ORG)-[A-Z0-9-]{1,55}$/.test(id)) return '';
+  if (!/^(?:[12]\d{15}|(?:NID|ORG)-[A-Z0-9-]{1,55})$/.test(id)) return '';
   const qr = new QRCode(-1, 0); // medium error correction; automatic symbol size
   qr.addData(id);
   qr.make();

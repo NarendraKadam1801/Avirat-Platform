@@ -59,3 +59,6 @@
 .pvc-number{font-size:clamp(9px,1.05vw,14px);line-height:1.25;overflow-wrap:anywhere}
 .pvc-data{min-width:0}.id-grid{overflow-wrap:anywhere}
 @media(max-width:480px){.identity-qr{max-width:110px}.pvc-number{font-size:10px}}
+
+.pvc-number{font-size:clamp(12px,1.4vw,17px);font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:normal}
+@media(max-width:480px){.pvc-number{font-size:clamp(10px,3.1vw,14px)}}

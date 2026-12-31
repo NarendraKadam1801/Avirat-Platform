@@ -33,12 +33,12 @@ jar="";
 const cat=await req("/api/catalog");assert.equal(Object.keys(cat.types).length,18);assert.ok(cat.types.health.fields.some(f=>f[0]==="rh_factor"));
 await req("/api/citizen/records",undefined,401);
 await demo("citizen");
-assert.equal((await req("/api/me")).person.id,"NID-DEMO-2048");
+assert.equal((await req("/api/me")).person.id,"1000000000000008");
 const fullDemo=(await req("/api/citizen/records")).records;assert.equal(new Set(fullDemo.map(r=>r.domain)).size,18);assert.ok(fullDemo.length>=35);assert.equal(fullDemo.find(r=>r.id==="FIX-civil-2005-06-18").payload.birthTime,"09:15");assert.ok(fullDemo.some(r=>r.payload.subject_code==="MATH"&&r.payload.class_grade==="Grade 10"));
 await req("/api/org/search",{id:"NID-DEMO-2048"},403);
 const correction=await req("/api/citizen/correction",{recordId:"FIX-education-2025-05-28",reason:"Synthetic correction"},201);
 await demo("organization","education");
-let x=await req("/api/org/search",{id:"NID-DEMO-2048"});assert.ok(x.records.length>=10);assert.equal(x.person.dob,undefined);assert.equal(x.person.age,21);
+let x=await req("/api/org/search",{id:"1000 0000 0000 0008"});assert.equal(x.person.id,"1000000000000008");assert.ok(x.records.length>=10);assert.equal(x.person.dob,undefined);assert.equal(x.person.age,21);
 const admission=await req("/api/org/search",{id:"NID-DEMO-2048",purpose:"admission",targetLevel:"Bachelor's"});assert.equal(admission.person.dob,undefined);assert.equal(admission.person.guardianEmail,undefined);assert.ok(admission.claims.some(c=>c.label==="Relevant subject results"&&c.value.some(v=>v.subject==="Mathematics"&&v.marks==="92 / 100")));assert.ok(!JSON.stringify(admission.claims).includes("Blood"));await req("/api/org/search",{id:"NID-DEMO-2048",purpose:"eligibility"},403);
 await req("/api/org/record",{citizenId:"NID-DEMO-2048",domain:"revenue",occurredAt:"2026-01-01",payload:{}},403);
 let rec=await req("/api/org/record",{citizenId:"NID-DEMO-2048",domain:"education",occurredAt:"2026-01-01",payload:{qualification:"Example Credential",level:"Master's",result:"3.8",scale:"4.0"}},201);
@@ -69,8 +69,17 @@ await demo("organization","hospital");
 
 
 let birth=await req("/api/org/birth",{dob:"2026-01-01",place:"Demo City",guardian:"Demo Parent",email:"guardian@example.test",phone:"+10000000000",birthReference:"TEST-BR-1"},201);
-assert.match(birth.id,/^NID-(?:[A-F0-9]{8}-){3}[A-F0-9]{8}$/);assert.notEqual(birth.id,life.id);assert.ok(birth.activationCode);assert.equal(birth.temporaryPassword,undefined);
+assert.match(birth.id,/^1[0-9]{15}$/);assert.equal(db.prepare("SELECT kind FROM identifier_allocations WHERE id=?").get(birth.id).kind,"NID");assert.notEqual(birth.id,life.id);assert.ok(birth.activationCode);assert.equal(birth.temporaryPassword,undefined);
 await req("/api/org/birth",{dob:"2026-01-01",place:"Demo City",guardian:"Demo Parent",email:"guardian@example.test",phone:"+10000000000",birthReference:"TEST-BR-1"},409);
+// Force one duplicate candidate, then a different candidate, exercising the atomic reservation loop.
+const realRandom=crypto.getRandomValues.bind(crypto);let sequence=[1,1,2],candidateCalls=0;
+crypto.getRandomValues=a=>{if(a.length===7&&sequence.length){candidateCalls++;a.fill(sequence.shift());return a;}return realRandom(a);};
+try {
+ const a=await req("/api/org/birth",{dob:"2026-01-01",place:"Demo City",guardian:"Collision Test",deliveryMode:"Assisted offline",birthReference:"COLLISION-1"},201);
+ const b=await req("/api/org/birth",{dob:"2026-01-01",place:"Demo City",guardian:"Collision Test",deliveryMode:"Assisted offline",birthReference:"COLLISION-2"},201);
+ assert.notEqual(a.id,b.id);assert.equal(candidateCalls,3);
+} finally {crypto.getRandomValues=realRandom;}
+
 const out=await req("/api/org/invitations");assert.equal(out.invitations.find(i=>i.citizen_id===birth.id).status,"issued");assert.equal(out.invitations.find(i=>i.citizen_id===birth.id).token_hash,undefined);
 const renewed=await req("/api/org/invitation/reissue",{id:birth.id});assert.notEqual(renewed.activationCode,birth.activationCode);
 await req("/api/activate",{id:birth.id,code:birth.activationCode,password:"New!SyntheticPassword"},401);
@@ -134,11 +143,11 @@ await req("/api/citizen/nominee/revoke",{id:nominee.id});
 assert.equal((await req("/api/citizen/nominees")).nominees.length,0);
 
 await demo("organization","health");await req("/api/org/record/revoke",{id:health.id,reason:"Synthetic consent withdrawn"});
-await req("/api/login",{login:birth.id,password:"New!SyntheticPassword",role:"citizen"});
+await req("/api/login",{login:birth.id.match(/.{4}/g).join(" "),password:"New!SyntheticPassword",role:"citizen"});
 const hr=(await req("/api/citizen/records")).records.find(r=>r.id===health.id);assert.equal(hr.state,"revoked");assert.equal(hr.payload.blood_group,"A");
 assert.equal((await req("/api/record/verify",{id:health.id})).verified,true);
 let org=await req("/api/org/register",{name:"Test University",type:"education",email:"institution@example.test",phone:"+10000000000",registration:"TEST-ORG-1",password:"SyntheticPassword123"},201);
-assert.match(org.id,/^ORG-(?:[A-F0-9]{8}-){3}[A-F0-9]{8}$/);
+assert.match(org.id,/^2[0-9]{15}$/);assert.equal(db.prepare("SELECT kind FROM identifier_allocations WHERE id=?").get(org.id).kind,"ORG");
 assert.throws(()=>db.prepare("INSERT INTO citizens VALUES(?,?,?,?,?,?,?,?,?,?)").run("another-owner",birth.id,"","2026-01-01","Demo City",null,null,null,"DUP-ID","2026-01-01"),/UNIQUE/);
 assert.throws(()=>db.prepare("INSERT INTO organizations VALUES(?,?,?,?,?,?,?,?,?)").run("another-owner",org.id,"Test","education",null,null,"DUP-ORG","pending","2026-01-01"),/UNIQUE/);
 await req("/api/login",{role:"organization",login:"institution@example.test",password:"SyntheticPassword123"},403);
@@ -146,7 +155,11 @@ await demo("admin");await req("/api/admin/decision",{id:org.id,decision:"approve
 await req("/api/login",{role:"organization",login:"institution@example.test",password:"SyntheticPassword123"});
 assert.equal((await req("/api/me")).org.name,"Test University");
 await req("/api/org/search",{id:"NID-DEMO-2048"},200);
+const oldId="NID-AAAAAAAA-BBBBBBBB-CCCCCCCC-DDDDDDDD";
+db.prepare("INSERT INTO citizens VALUES(?,?,?,?,?,?,?,?,?,?)").run(owner,oldId,"Legacy Example","2000-01-01","Demo City",null,null,null,"OLD-128-ID","2026-01-01");
+assert.equal((await req("/api/org/search",{id:oldId})).person.id,oldId);
 await req("/api/org/search",{id:"NID-DOES_NOT_EXIST"},404);
+await req("/api/org/search",{id:"1000000000000009"},400);
 await req("/api/admin/organizations",undefined,403);
 assert.equal((await req("/api/me",undefined,200,"anotherOwner")).session,null);
 await req("/api/org/search",{id:"NID-DEMO-2048"},401,"anotherOwner");

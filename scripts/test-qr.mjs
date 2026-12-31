@@ -6,7 +6,7 @@ const script=JSON.parse(bundle.match(/^const JS = (.*);$/m)[1]);
 const funcs=script.slice(0,script.indexOf('"use strict";\nconst app='));
 const context=vm.createContext({});
 vm.runInContext(funcs+'\nthis.makeQR=identityQR',context);
-for(const id of ['NID-DEMO-2048','NID-01234567-89ABCDEF-01234567-89ABCDEF','ORG-FFFFFFFF-FFFFFFFF-FFFFFFFF-FFFFFFFF']){
+for(const id of ['1000000000000008','2345678912345678','NID-DEMO-2048','NID-01234567-89ABCDEF-01234567-89ABCDEF','ORG-FFFFFFFF-FFFFFFFF-FFFFFFFF-FFFFFFFF']){
  const svg=context.makeQR(id);
  const span=Number(svg.match(/viewBox="0 0 (\d+) \d+"/)[1]);
  const size=span-8;
@@ -27,4 +27,4 @@ for(const id of ['NID-DEMO-2048','NID-01234567-89ABCDEF-01234567-89ABCDEF','ORG-
 }
 assert.equal(context.makeQR('https://example.com/secret'),'');
 assert.ok(!script.includes('recordDomain'));
-console.log('PASS: QR bitstream decodes exactly to legacy and 128-bit identifiers; redundant sector dropdown removed.');
+console.log('PASS: QR bitstream decodes exactly to 16-digit, legacy and 128-bit identifiers; redundant sector dropdown removed.');
