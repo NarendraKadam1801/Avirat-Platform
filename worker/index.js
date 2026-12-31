@@ -87,7 +87,7 @@ async function seed(env,o){
 }
 // Synthetic-only fixtures: expand the demo account once without changing user-created or corrected records.
 async function seedFullDemo(env,o){
- if(await one(env,"SELECT owner FROM demo_detail_seed WHERE owner=?",o))return;
+ const seeded=await one(env,"SELECT COUNT(*) AS n FROM records WHERE owner=? AND citizen_id=? AND id LIKE 'DEMO-FULL-%'",o,STATE_ID);if(Number(seeded?.n||0)>=33)return;
  if(!await one(env,"SELECT id FROM citizens WHERE owner=? AND id=?",o,STATE_ID))return;
  const ops=[],d=now();
  const enrich=[
@@ -124,8 +124,10 @@ async function seedFullDemo(env,o){
  ["Grade 12","2022-2023","EN-G12-2022","2023-05-20","DEMO-SCHOOL-02",[["MATH","Mathematics",92],["PHYS","Physics",88],["CHEM","Chemistry",85],["COMP","Computer science",95],["ENG","English",80]]],
  ["Year 3","2024-2025","EN-BSC-2024","2025-05-28","DEMO-UNI-01",[["OS","Operating systems",91],["DB","Database systems",89],["NET","Computer networks",90],["PROJ","Capstone project",95]]]]){
  for(const [code,subject,marks] of subjects)fixtures.push(["education","Subject result: "+subject,occur,{qualification:grade,level:grade==="Year 3"?"Bachelor's":"School",result:"Passed",scale:"100",record_kind:"Subject result",academic_year:yr,class_grade:grade,term:"Final",institution_code:school,enrolment_ref:ref,subject_code:code,subject_name:subject,assessment_type:"Final examination",assessment_date:occur,maximum_marks:"100",obtained_marks:String(marks),attempt:"1",pass_status:"Passed"}]);}
- for(let n=0;n<fixtures.length;n++){const [k,cat,occur,payload]=fixtures[n],id="DEMO-FULL-"+n,pl=JSON.stringify(payload),created=occur+"T12:00:00.000Z";ops.push(q(env,"INSERT OR IGNORE INTO records VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",o,id,STATE_ID,"ORG-DEMO-"+k,k,cat,pl,occur,created,"verified",1,null));const digest=await hash(canonicalProof({id,citizen_id:STATE_ID,org_id:"ORG-DEMO-"+k,domain:k,category:cat,payload:pl,occurred_at:occur,created_at:created,version:1,previous_id:null}));ops.push(q(env,"INSERT OR IGNORE INTO record_proofs VALUES(?,?,?,?,?)",o,id,digest,"SHA-256",created));}
- ops.push(q(env,"INSERT OR IGNORE INTO demo_detail_seed VALUES(?,?,?)",o,1,d));await env.DB.batch(ops);
+ const recordRows=[],proofRows=[];for(let n=0;n<fixtures.length;n++){const [k,cat,occur,payload]=fixtures[n],id="DEMO-FULL-"+n,pl=JSON.stringify(payload),created=occur+"T12:00:00.000Z";recordRows.push([o,id,STATE_ID,"ORG-DEMO-"+k,k,cat,pl,occur,created,"verified",1,null]);const digest=await hash(canonicalProof({id,citizen_id:STATE_ID,org_id:"ORG-DEMO-"+k,domain:k,category:cat,payload:pl,occurred_at:occur,created_at:created,version:1,previous_id:null}));proofRows.push([o,id,digest,"SHA-256",created]);}
+ function bulkInsert(table,rows,width,chunk){for(let i=0;i<rows.length;i+=chunk){const group=rows.slice(i,i+chunk),values=group.map(()=> "(" + Array(width).fill("?").join(",") + ")").join(",");ops.push(q(env,"INSERT OR IGNORE INTO "+table+" VALUES"+values,...group.flat()));}}
+ bulkInsert("records",recordRows,12,8);bulkInsert("record_proofs",proofRows,5,16);
+ await env.DB.batch(ops);
 }
 async function newSession(env,o,role,ref){const t=randomHex(32);await run(env,"INSERT INTO sessions VALUES(?,?,?,?,?)",o,await hash(t),role,ref,Date.now()+3600000);return t;}
 async function session(env,o,req){const t=tokenFrom(req);if(!t)return null;const s=await one(env,"SELECT role,ref FROM sessions WHERE owner=? AND token_hash=? AND expires_at>?",o,await hash(t),Date.now());if(!s)return null;
@@ -282,5 +284,5 @@ export default {async fetch(req,env){
  if(method==="GET"&&path==="/api/admin/organizations"){requireRole(s,"admin");return json({organizations:await all(env,"SELECT id,name,type,registration,status,created_at FROM organizations WHERE owner=? ORDER BY status='pending' DESC,created_at DESC",owner),stats:{citizens:(await one(env,"SELECT count(*) AS n FROM citizens WHERE owner=?",owner)).n,records:(await one(env,"SELECT count(*) AS n FROM records WHERE owner=?",owner)).n,audit:(await one(env,"SELECT count(*) AS n FROM audit WHERE owner=?",owner)).n}});}
  if(method==="POST"&&path==="/api/admin/decision"){requireRole(s,"admin");const b=await readBody(req);if(!["approved","rejected","suspended"].includes(b.decision))problem("Invalid decision.");const org=await one(env,"SELECT id,status,type FROM organizations WHERE owner=? AND id=?",owner,b.id);if(!org||org.id.startsWith("ORG-DEMO-"))problem("Demo seed organizations cannot be changed.",403);await env.DB.batch([q(env,"UPDATE organizations SET status=? WHERE owner=? AND id=?",b.decision,owner,b.id),audit(env,owner,null,s.ref,"Organization "+b.decision,org.type)]);return json({ok:true});}
  return json({error:"Endpoint not found."},404);
- }catch(e){if(e.status)return json({error:e.message},e.status);console.error("NationOS operation failed",e?.name||"Error");return json({error:"The operation could not be completed. Please retry or check the details."},500);}
+ }catch(e){if(e.status)return json({error:e.message},e.status);const msg=String(e?.message||"");console.error("Avirat operation failed",path,e?.name||"Error",/no such table/i.test(msg)?"missing-table":/too many|limit/i.test(msg)?"quota-limit":/D1/i.test(msg)?"database-error":"internal-error");return json({error:"The operation could not be completed. Please retry or check the details."},500);}
 }};
