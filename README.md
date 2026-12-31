@@ -5,6 +5,20 @@ Built with Codex for GeeksforGeeks' Build with Codex challenge.
 
 Avirat means continuous (अविरत). Its goal is to let authorized institutions record life events once, rather than ask citizens to carry the same documents from office to office. This is a research and demonstration prototype, not an official identity system.
 
+## See Avirat in action
+
+**[Watch the 48-second demo video](docs/media/Avirat-Judge-Demo.mp4)** · **[Browse all screenshots and raw browser recordings](docs/media/README.md)** · **[Download the offline judge explorer](docs/judge-offline.html)**
+
+These are real captures from the passing automated Chromium tests, using fictional records. Desktop and mobile views, the digital identity card, educational results and purpose-limited institutional lookup are shown.
+
+![Avirat landing page from the passing browser test](docs/media/screenshots/desktop-01-landing.jpg)
+
+| Digital identity card | Subject-wise academic results |
+| --- | --- |
+| ![Dark-mode identity card](docs/media/screenshots/desktop-04-identity-dark.jpg) | ![Grade selector and marks](docs/media/screenshots/desktop-03-grade-results.jpg) |
+
+**[See the offline explorer screenshot](docs/media/screenshots/desktop-offline-judge.jpg)** · [Full browser testing evidence](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747106) · [Verified runnable release](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747115/artifacts/18308530807).
+
 ## Try the evidence without installation
 
 **[Download the self-contained offline judge HTML](docs/judge-offline.html)** (on the GitHub file page, choose the download raw file button, then open the downloaded HTML in a browser). No server, account, or personal data is needed. It replays the recorded lifecycle assertions and lets judges vary the assumptions of the transparent identity-entry comparison. The page has no network dependencies; it is explicitly an evidence viewer, not a substitute for running the live Worker or a legal authorization system.
