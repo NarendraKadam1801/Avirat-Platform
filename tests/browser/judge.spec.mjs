@@ -16,10 +16,10 @@ test('real browser: citizen records, identity, accessible navigation, scoped ins
   await expect(page.getByRole('navigation',{name:'Workspace navigation'})).toBeVisible();
  };
  await openNav();
- await page.locator('[data-act="section"][data-value="records"]').click();
+ await page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('button',{name:'All records',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Your record sectors'})).toBeVisible();
  await expect(page.locator('.sector-tile')).toHaveCount(18);
- await expect(page.locator('[data-act="section"][data-value="records"]')).toHaveAttribute('aria-current','page');
+ await expect(page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('button',{name:'All records',exact:true})).toHaveAttribute('aria-current','page');
  await page.screenshot({path:testInfo.outputPath('02-sector-directory.png')});
  await page.locator('[data-act="sector"][data-value="education"]').click();
  await expect(page.getByRole('heading',{name:'Education & qualifications'})).toBeVisible();
@@ -28,7 +28,7 @@ test('real browser: citizen records, identity, accessible navigation, scoped ins
  await expect(page.getByRole('table').getByText('92 / 100',{exact:true}).first()).toBeVisible();
  await expect(page.locator('#educationGrade')).toBeFocused();
  await page.screenshot({path:testInfo.outputPath('03-grade-results.png')});
- await page.locator('[data-act="section"][data-value="identity"]').click();
+ await page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('button',{name:'Digital identity',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Digital identity'})).toBeVisible();
  await expect(page.locator('.identity-qr')).toBeVisible();
  await expect(page.locator('.pvc-front')).toContainText('1000 0000 0000 0008');
@@ -43,7 +43,7 @@ test('real browser: citizen records, identity, accessible navigation, scoped ins
  await page.getByRole('button',{name:'Enter demonstration'}).click();
  await expect(page.getByRole('heading',{name:/Education.*Demo/})).toBeVisible();
  await openNav();
- await page.locator('[data-act="section"][data-value="lookup"]').click();
+ await page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('button',{name:'Citizen lookup',exact:true}).click();
  await page.getByLabel('Unique citizen number').fill('1000000000000008');
  await page.getByLabel('Purpose of access').selectOption('admission');
  await page.getByLabel('Target admission level (for admission check)').selectOption("Bachelor's");

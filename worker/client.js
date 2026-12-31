@@ -129,7 +129,7 @@ async function action(act,value){
  else if(["approve","reject","suspend"].includes(act)){if(!confirm("Confirm "+act+" for this fictional institution?"))return;await api("admin/decision",{id:value,decision:{approve:"approved",reject:"rejected",suspend:"suspended"}[act]});await refresh();render();notice("Institution decision saved.");}
 }
 app.addEventListener("change",ev=>{if(ev.target.name==="educationGrade"){educationGrade=ev.target.value||"all";render();}});
-app.addEventListener("click",async ev=>{const b=ev.target.closest("[data-act]");if(!b||busy)return;busy=true;b.disabled=true;try{await action(b.dataset.act,b.dataset.value)}catch(err){notice(err.message,true)}finally{busy=false;b.disabled=false}});
+app.addEventListener("click",async ev=>{const b=ev.target.closest("[data-act]");if(!b||busy)return;busy=true;b.setAttribute("aria-disabled","true");try{await action(b.dataset.act,b.dataset.value)}catch(err){notice(err.message,true)}finally{busy=false;b.removeAttribute("aria-disabled")}});
 app.addEventListener("submit",async ev=>{const f=ev.target.closest("form[data-form]");if(!f)return;ev.preventDefault();if(busy)return;busy=true;const b=f.querySelector('button[type="submit"]');if(b)b.disabled=true;const form=Object.fromEntries(new FormData(f));
  try{normalizePhone(form);switch(f.dataset.form){
  case "name":{await api("citizen/name",{...form,confirmed:form.confirmed==="on"});await loadSession();notice("Initial legal name recorded.");break;}
