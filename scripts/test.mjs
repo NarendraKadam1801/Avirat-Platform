@@ -69,7 +69,7 @@ await demo("organization","hospital");
 
 
 let birth=await req("/api/org/birth",{dob:"2026-01-01",place:"Demo City",guardian:"Demo Parent",email:"guardian@example.test",phone:"+10000000000",birthReference:"TEST-BR-1"},201);
-assert.ok(birth.activationCode);assert.equal(birth.temporaryPassword,undefined);
+assert.match(birth.id,/^NID-(?:[A-F0-9]{8}-){3}[A-F0-9]{8}$/);assert.notEqual(birth.id,life.id);assert.ok(birth.activationCode);assert.equal(birth.temporaryPassword,undefined);
 await req("/api/org/birth",{dob:"2026-01-01",place:"Demo City",guardian:"Demo Parent",email:"guardian@example.test",phone:"+10000000000",birthReference:"TEST-BR-1"},409);
 const out=await req("/api/org/invitations");assert.equal(out.invitations.find(i=>i.citizen_id===birth.id).status,"issued");assert.equal(out.invitations.find(i=>i.citizen_id===birth.id).token_hash,undefined);
 const renewed=await req("/api/org/invitation/reissue",{id:birth.id});assert.notEqual(renewed.activationCode,birth.activationCode);
@@ -138,6 +138,9 @@ await req("/api/login",{login:birth.id,password:"New!SyntheticPassword",role:"ci
 const hr=(await req("/api/citizen/records")).records.find(r=>r.id===health.id);assert.equal(hr.state,"revoked");assert.equal(hr.payload.blood_group,"A");
 assert.equal((await req("/api/record/verify",{id:health.id})).verified,true);
 let org=await req("/api/org/register",{name:"Test University",type:"education",email:"institution@example.test",phone:"+10000000000",registration:"TEST-ORG-1",password:"SyntheticPassword123"},201);
+assert.match(org.id,/^ORG-(?:[A-F0-9]{8}-){3}[A-F0-9]{8}$/);
+assert.throws(()=>db.prepare("INSERT INTO citizens VALUES(?,?,?,?,?,?,?,?,?,?)").run("another-owner",birth.id,"","2026-01-01","Demo City",null,null,null,"DUP-ID","2026-01-01"),/UNIQUE/);
+assert.throws(()=>db.prepare("INSERT INTO organizations VALUES(?,?,?,?,?,?,?,?,?)").run("another-owner",org.id,"Test","education",null,null,"DUP-ORG","pending","2026-01-01"),/UNIQUE/);
 await req("/api/login",{role:"organization",login:"institution@example.test",password:"SyntheticPassword123"},403);
 await demo("admin");await req("/api/admin/decision",{id:org.id,decision:"approved"});
 await req("/api/login",{role:"organization",login:"institution@example.test",password:"SyntheticPassword123"});

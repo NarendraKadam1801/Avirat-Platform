@@ -40,3 +40,9 @@ Use:
 
 ## Commercial product gate
 Sell/support a jurisdiction-owned modular service orchestration and canonical event schema that works with existing national identity and interoperability platforms. Start with a hospital-to-civil-registration or education prerequisite pilot with measured error rates, paperwork reduction, time saved, interoperability, accessibility and security evidence. Avoid proposing a single worldwide store of medical, financial or genetic information.
+
+### Permanent identifiers and card encoding
+
+New citizen and organization issuance uses independent NID and ORG prefixes followed by 128 cryptographically random bits rendered as four 8-hex-character groups. Each namespace has 2^128 (~3.4 × 10^38) possible values; even 10 trillion random issues have an approximate birthday collision probability of 1.5 × 10^-13 before enforcing uniqueness. A partial unique index protects modern IDs across private owners in this database; legacy IDs and synthetic seeds remain unchanged. A sovereign multi-shard rollout must enforce an authoritative allocation namespace/uniqueness protocol across shards, retain tombstones, and handle a rejected collision by generating a new candidate before issuing it. No country, name, gender, age, birthdate or other personal attributes are embedded. No ID is a password.
+
+The card QR encodes only the exact printed identifier, locally, using medium error correction and a four-module quiet zone. It is not a signed credential or proof of possession; authorized lookup and credential validation are separate. No barcode reader service receives identity data. Legacy IDs remain readable. The application does not request camera access; a standard external QR scanner can read the text.
