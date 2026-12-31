@@ -110,3 +110,14 @@ The originality case is grounded in existing solutions rather than claiming a fi
 - [48-second judge walkthrough video](media/Avirat-Judge-Demo.mp4) is an edited silent still-frame presentation built from the actual passing CI screenshots, with explanatory captions. The unedited automated screen recordings are in the CI artifact. It is not a live deployment or simulated footage masquerading as a browser run.
 
 The final presentation was rendered from the passing screenshots and decoded successfully. The video is silent by design. It is additional visual evidence, not a replacement for the runnable repository.
+
+
+## Portable runnable release iteration (31 December 2026)
+
+**Owner request:** improve the remaining competition evidence and make judging frictionless. The original local launcher depended on Bash, which could block a Windows judge. The build and demo launcher now use Node's native filesystem and process APIs, while preserving the original Bash entry point as a compatibility wrapper. The bundler sorts inputs deterministically.
+
+**Observed local result:** existing 1,018 API requests, 36 render scenarios, QR verification, 100 scoped lookups and nine HTTP checks passed again on Linux (Node 24.24.0). A new test performed two builds and compared SHA-256 digests of all nine output files; all matched. This confirms repeated builds on the tested environment, not cross-OS binary equality.
+
+**Automation:** [CI](../.github/workflows/ci.yml) now requests Linux, Windows and macOS validation and, conditional on successful validation, packages only committed source with a SHA-256 checksum and source commit. It extracts that ZIP into a fresh directory and actually starts the application through the HTTP tests and impact walkthrough before uploading. Cross-platform and packaged-release outcomes must be checked in the actual run, not inferred from workflow source.
+
+**Judge navigation:** [official criteria evidence index](judging-index.md). This is evidence mapping, not a self-awarded score. The historical model ID gap remains and is disclosed above.

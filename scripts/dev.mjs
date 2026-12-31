@@ -2,7 +2,7 @@ import { createServer } from "node:http";
 import { DatabaseSync } from "node:sqlite";
 import { readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
-const build = spawnSync("bash",["scripts/build.sh"],{stdio:"inherit"});
+const build = spawnSync(process.execPath,["scripts/build.mjs"],{stdio:"inherit"});
 if(build.status!==0) process.exit(build.status??1);
 const {default:worker}=await import("../dist/server/index.js");
 const db=new DatabaseSync(":memory:");

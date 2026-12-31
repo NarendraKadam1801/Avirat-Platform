@@ -22,7 +22,7 @@ All demonstration information is fictional. Email/SMS delivery, government integ
 
 ## Run locally (judge-friendly)
 
-Requirements: Node.js 24 or later, npm, Bash and Git. The prototype has no runtime npm package dependencies. Optional browser QA uses pinned Playwright in CI. Run in a local terminal:
+Requirements: Node.js 24 and npm; Git is optional if you download the source ZIP. The prototype has no runtime npm package dependencies. Optional browser QA uses pinned Playwright in CI. The build and local server use Node.js directly, without requiring Bash. Run in a local terminal:
 
 ```bash
 git clone https://github.com/NarendraKadam1801/Avirat-Platform.git avirat
@@ -94,7 +94,9 @@ The [real browser workflow](.github/workflows/browser.yml) runs the public landi
 - [Official Build with Codex challenge rules](https://www.geeksforgeeks.org/build-with-codex-access-code)
 - [Eight-stage Codex evidence and model-use record](docs/codex-evidence.md)
 - [GitHub Actions validation](https://github.com/NarendraKadam1801/Avirat-Platform/actions)
-- Runnable release: clone this repository or download its source archive, then follow the local run instructions above. No external service or account is required for the synthetic demo.
+- Runnable release: clone or [download the current source ZIP](https://github.com/NarendraKadam1801/Avirat-Platform/archive/refs/heads/main.zip), extract it, then follow the local run instructions above. No external service or account is required for the synthetic demo.
+- [Judging evidence index](docs/judging-index.md): quick links organized by the five official criteria.
+- [Automated release and checksum workflow](.github/workflows/ci.yml): runs validation on Linux, Windows and macOS; when successful it uploads a source ZIP, SHA-256 checksum and source commit and runs the demo from the extracted archive. Check actual run status before relying on the artifact.
 
 ## Tests and evidence
 

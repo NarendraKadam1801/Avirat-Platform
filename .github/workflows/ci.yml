@@ -6,7 +6,12 @@ permissions:
   contents: read
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -17,3 +22,38 @@ jobs:
       - run: npm test
       - run: npm run demo:impact
       - run: node scripts/test-local-http.mjs
+      - run: node scripts/test-reproducible-build.mjs
+  package:
+    needs: validate
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Create archive from committed source only
+        run: |
+          mkdir release
+          git archive --format=zip --prefix=avirat/ HEAD > release/Avirat-runnable.zip
+          cd release
+          sha256sum Avirat-runnable.zip > SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          printf '%s\n' "$GITHUB_SHA" > SOURCE-COMMIT.txt
+          mkdir extracted
+          unzip -q Avirat-runnable.zip -d extracted
+      - name: Prove fresh download works
+        working-directory: release/extracted/avirat
+        run: |
+          npm run build
+          npm run validate
+          node scripts/test-local-http.mjs
+          npm run demo:impact
+      - uses: actions/upload-artifact@v4
+        with:
+          name: avirat-runnable-release
+          path: |
+            release/Avirat-runnable.zip
+            release/SHA256SUMS.txt
+            release/SOURCE-COMMIT.txt
+          retention-days: 90
