@@ -101,3 +101,12 @@ Two independent read-only reviews were completed with deliberately distinct conf
 The corrected [browser run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52907533837) passed 2/2 tests, desktop and mobile Chromium, with actual screenshots and recordings uploaded. [Core validation](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52907533839) also passed after the ninth HTTP check. The [artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52907533837/artifacts/18306054119) was opened and the captured screenshots examined. Visual review identified low contrast on the dark-mode main heading, corrected with explicit theme foreground tokens; added a real browser computed-color assertion. The existing local render-model tests passed. Further CI must confirm the updated color check.
 
 The originality case is grounded in existing solutions rather than claiming a first-ever system: [positioning and interoperability](positioning.md) compares actual stated roles of MOSIP, DigiLocker, X-Road and OpenCRVS, with a proposed bounded pilot and concrete metrics.
+
+### Final browser proof and competition video
+
+- [Validated source commit](https://github.com/NarendraKadam1801/Avirat-Platform/commit/9d466f09ba6a8f832e20d062d82a70069ef00654): core build, validation, all regression and assurance tests, impact walkthrough and nine live HTTP boundary checks passed ([core run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043005)).
+- [Desktop and mobile Chromium](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043036): two real browser scenarios passed, including the new dark-mode heading color assertion. The final dark-mode screenshot was visually inspected; the heading is now legible.
+- [Original CI screenshot, video and HTML report artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043036/artifacts/18305298864) (GitHub artifact retention applies).
+- [48-second judge walkthrough video](media/Avirat-Judge-Demo.mp4) is an edited silent still-frame presentation built from the actual passing CI screenshots, with explanatory captions. The unedited automated screen recordings are in the CI artifact. It is not a live deployment or simulated footage masquerading as a browser run.
+
+The final presentation was rendered from the passing screenshots and decoded successfully. The video is silent by design. It is additional visual evidence, not a replacement for the runnable repository.

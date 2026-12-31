@@ -22,3 +22,10 @@ npx playwright test
 ```
 
 Local browser automation was unavailable before; this suite runs in the GitHub-hosted environment on an isolated local server. The two initial runs exposed incorrect test locators/fixture expectations, which were corrected. Consult the current observed workflow outcome. Neither browser emulation nor automated checks are equivalent to physical-device testing, a screen-reader audit, independent penetration testing, production load validation, or a legal audit. All data used by the browser suite is fictional. The product remains a prototype.
+
+### Final browser proof and competition video
+
+- [Validated source commit](https://github.com/NarendraKadam1801/Avirat-Platform/commit/9d466f09ba6a8f832e20d062d82a70069ef00654): core build, validation, all regression and assurance tests, impact walkthrough and nine live HTTP boundary checks passed ([core run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043005)).
+- [Desktop and mobile Chromium](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043036): two real browser scenarios passed, including the new dark-mode heading color assertion. The final dark-mode screenshot was visually inspected; the heading is now legible.
+- [Original CI screenshot, video and HTML report artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043036/artifacts/18305298864) (GitHub artifact retention applies).
+- [48-second judge walkthrough video](media/Avirat-Judge-Demo.mp4) is an edited silent still-frame presentation built from the actual passing CI screenshots, with explanatory captions. The unedited automated screen recordings are in the CI artifact. It is not a live deployment or simulated footage masquerading as a browser run.

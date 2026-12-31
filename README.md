@@ -105,3 +105,10 @@ Run `npm run build && npm run validate && npm test`. See the [assurance report](
 A stable ID is not authorization. Do not expose personal data in the QR code, enroll real citizens, collect raw genetic data or deploy the local test server publicly. Receipts are content digests, not independent digital signatures. Legal, security, privacy, accessibility and national-scale operational assurance remain prerequisites for real deployment. See [security boundaries](SECURITY.md).
 
 Third-party QR code notices and terms are retained in `worker/vendor/qrcode/`. No new open-source license is granted for the remaining project by this submission.
+
+### Final browser proof and competition video
+
+- [Validated source commit](https://github.com/NarendraKadam1801/Avirat-Platform/commit/9d466f09ba6a8f832e20d062d82a70069ef00654): core build, validation, all regression and assurance tests, impact walkthrough and nine live HTTP boundary checks passed ([core run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043005)).
+- [Desktop and mobile Chromium](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043036): two real browser scenarios passed, including the new dark-mode heading color assertion. The final dark-mode screenshot was visually inspected; the heading is now legible.
+- [Original CI screenshot, video and HTML report artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043036/artifacts/18305298864) (GitHub artifact retention applies).
+- [48-second judge walkthrough video](docs/media/Avirat-Judge-Demo.mp4) is an edited silent still-frame presentation built from the actual passing CI screenshots, with explanatory captions. The unedited automated screen recordings are in the CI artifact. It is not a live deployment or simulated footage masquerading as a browser run.
