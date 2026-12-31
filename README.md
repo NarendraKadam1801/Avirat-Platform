@@ -1,28 +1,23 @@
-# Sites Worker ESM starter
+# NationOS — private synthetic-data reference prototype
 
-Use this starter for a static microsite, click counter, or simple internal UI whose state is browser-scoped. It has no dependencies and needs no install.
+A deployed proof of concept for document-free citizen lifecycle records. It implements a public-facing landing page within a private Site, citizen and institution sign-in, newborn registration with password rotation, organization approval/suspension, domain-scoped verification and structured record updates, versioned supersession, correction requests, and audit activity. All data used in the public demo must be fictional.
 
-Edit `worker/index.js`, then publish through the Sites hosting workflow with this starter's build and validation in `commands`.
+## Run
 
-The build copies only `worker/index.js` and `.openai/hosting.json`. Do not add standalone asset files. Embed any essential raster bytes in `worker/index.js` and serve or reference them as a data URL.
+- `npm run build` builds the single Cloudflare Worker ESM bundle and D1 schema migrations.
+- `npm run validate` checks the built artifact exports a fetch handler.
+- `npm test` exercises the Worker against in-memory SQLite through a D1-like adapter. It is not a production D1 integration test.
+- `npm run dev` runs a local-only synthetic identity and in-memory database QA harness. Never use it in production.
 
-Pass these argument arrays as `commands`:
+The hosted Site depends on the platform's authenticated owner boundary, and the application separates synthetic in-app roles within that workspace. The browser demo entry points are intentional test controls, never production identity onboarding. Parent email/mobile are captured as fictional fields; no outbound delivery occurs. The actual deployment must use independently audited identity proofing and institutional trust onboarding; secure delivery and recovery; privacy and regulatory approval; audited crypto and keys; formal data retention and correction policies; hardened infrastructure; adversarial security tests and sovereign operational assurance before live enrollment.
 
-```json
-[
-  ["bash", "scripts/build.sh"],
-  ["node", "scripts/validate-artifact.mjs"]
-]
-```
+## Source structure
 
-The deterministic build produces:
+- `worker/index.js`: HTTP API, authorization, validation, password hashing/session management and D1 operations.
+- `worker/page.html`, `worker/style.css`, `worker/client.js`: responsive presentation and role-specific flows.
+- `drizzle/0000_initial.sql`: schema migration.
+- `scripts/test.mjs`: functional and permission test suite.
+- `scripts/dev.mjs`: local-only QA server with synthetic authentication.
+- `scripts/build.sh`: packages the deployable Worker and migrations.
 
-```text
-dist/
-├── .openai/
-│   └── hosting.json
-└── server/
-    └── index.js
-```
-
-`dist/server/index.js` is an ES module with a default export containing `fetch(request, env, ctx)`. Edit `worker/index.js`, not the generated file under `dist/`.
+Architecture reference: NationOS Global Mission-Critical Architecture and Canonical Data Model, version 0.1. The hosted application is not certified, secure for real citizen data, or a government system.

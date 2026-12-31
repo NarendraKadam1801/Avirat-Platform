@@ -59,9 +59,9 @@ function admin(){const os=data.organizations||[],st=data.stats||{};return dashTi
 function render(){if(session?.mustChange){app.innerHTML=head(true)+banner()+'<main class="auth-main"><div class="auth-card"><h2>Secure your new account</h2><p class="help">Change the issued temporary password before accessing your record.</p><form class="form" data-form="password">'+input("Temporary password","current","password","Current temporary password")+input("New password","password","password","At least 12 characters")+submit("Update password")+'</form></div></main>';return;}if(session?.role){app.innerHTML=head(true)+banner()+'<div class="dash">'+side()+'<main class="dash-main">'+(session.role==="citizen"?citizen():session.role==="organization"?org():admin())+'</main></div>'}else app.innerHTML=view==="home"?landing():auth(view);}
 async function loadSession(){let m=await api("me");session=m.role?m:null;if(session&&!session.mustChange)await refresh();render();}
 async function refresh(){if(!session)return; if(session.role==="citizen"){let f=data.filter;data=await api("citizen/records");data.filter=f||"all";}else if(session.role==="admin")data=await api("admin/organizations");else if(section==="corrections"){data=await api("org/corrections");}}
-async function loginDemo(role){const body=role==="citizen"||role==="admin"?{role}:{role:"organization",type:role};await api("demo",body);section="overview";data={};found=null;previous=null;credential=null;correctionId=null;await loadSession();notice("Demo workspace unlocked.");}
+async function loginDemo(role){const body=role==="citizen"||role==="admin"?{role}:{role:"organization",type:role};await api("demo",body);section="overview";data={};found=null;previous=null;credential=null;correctionId=null;await loadSession();window.scrollTo(0,0);notice("Demo workspace unlocked.");}
 async function navigate(v){session=null;view=v;registrationReceipt=null;render();window.scrollTo(0,0)}
-function setSection(v){section=v;correctionId=null;previous=null;return refresh().then(()=>render())}
+function setSection(v){section=v;correctionId=null;previous=null;return refresh().then(()=>{render();window.scrollTo(0,0)})}
 async function lookup(id){found=await api("org/search",{id});data.lookupId=id;previous=null;render();notice("Citizen identity verified.")}
 async function action(act,value){
  if(act==="navigate")await navigate(value);else if(act==="scroll"){if(view!=="home"){view="home";render();}document.getElementById(value)?.scrollIntoView({behavior:"smooth"});}
@@ -77,8 +77,8 @@ async function action(act,value){
 app.addEventListener("click",async ev=>{const b=ev.target.closest("[data-act]");if(!b||busy)return;busy=true;b.disabled=true;try{await action(b.dataset.act,b.dataset.value)}catch(err){notice(err.message,true)}finally{busy=false;b.disabled=false}});
 app.addEventListener("submit",async ev=>{const f=ev.target.closest("form[data-form]");if(!f)return;ev.preventDefault();if(busy)return;busy=true;const b=f.querySelector('button[type="submit"]');if(b)b.disabled=true;const form=Object.fromEntries(new FormData(f));
  try{switch(f.dataset.form){
- case "password":await api("citizen/password",form);await loadSession();notice("Password updated.");break;
- case "login":await api("login",form);section="overview";data={};found=null;previous=null;credential=null;await loadSession();notice("Signed in successfully.");break;
+ case "password":await api("citizen/password",form);await loadSession();window.scrollTo(0,0);notice("Password updated.");break;
+ case "login":await api("login",form);section="overview";data={};found=null;previous=null;credential=null;await loadSession();window.scrollTo(0,0);notice("Signed in successfully.");break;
  case "demoorg":await loginDemo(form.type);break;
  case "register":registrationReceipt=await api("org/register",form);render();notice("Institution registration saved.");break;
  case "lookup":await lookup(form.id);break;
