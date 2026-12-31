@@ -1,6 +1,36 @@
 # Avirat | Screenshots and videos
 
-All images below are actual screenshots taken during [passing browser CI run 52911747106](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747106) on source commit `eddf2eec2d7c23cc8a5128cd8295f83aea6a5b9a`. The screenshot copies were resized as necessary and encoded as JPEG for repository previews. No mockups or real citizen data are used. The source PNGs, unedited recordings and reports are retained in the [original browser evidence artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747106/artifacts/18307662990), subject to retention.
+## Advanced planning and life-event workflow: verified browser evidence
+
+The following previews are authentic desktop Chromium screenshots from [passing browser CI run 52939216239](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52939216239) on source commit `af6f61f2cf0a3ddcf8e4f0cb91586d14133ac057`. The integration run passed 10 desktop/mobile tests. The long planning, simulator and country-policy sandbox screenshots are section crops, resized and encoded as JPEG; no UI content was modified or invented. The country configuration and citizen life-task previews are resized full desktop screenshots. The [original evidence artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52939216239/artifacts/18318008596) retains the unmodified PNGs (including mobile, dark-mode and trust-quality suppression screenshots), videos and HTML report subject to GitHub retention.
+
+### Government intelligence and education planning
+
+![Government intelligence and planning dashboard from passing browser test](screenshots/government-planning.jpg)
+
+### Education capacity and indicative cost simulator (section crop)
+
+![Government education simulator controls and illustrative scenario results](screenshots/government-simulator.jpg)
+
+### Country configuration preview
+
+![Read-only fictional country configuration preview](screenshots/government-country.jpg)
+
+### Country policy sandbox (section crop)
+
+![Fictional country policy sandbox draft and preview controls](screenshots/government-policy-sandbox.jpg)
+
+### Citizen life-event review tasks
+
+![Life-event task view from passing browser test](screenshots/citizen-life-tasks.jpg)
+
+### Trust and quality suppression
+
+[View the original browser evidence artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52939216239/artifacts/18318008596) for the authentic desktop/mobile quality suppression captures. Counts are deliberately suppressed when fictional workspace contributors are insufficient; the UI does not fabricate a zero or disclose identities.
+
+## Earlier verified citizen, institution and offline explorer previews
+
+The earlier images below are actual screenshots taken during [passing browser CI run 52911747106](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747106) on source commit `eddf2eec2d7c23cc8a5128cd8295f83aea6a5b9a`. The screenshot copies were resized as necessary and encoded as JPEG for repository previews. No mockups or real citizen data are used. The source PNGs, unedited recordings and reports are retained in the [original browser evidence artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747106/artifacts/18307662990), subject to retention.
 
 ## Video
 
@@ -57,4 +87,4 @@ If GitHub doesn't play a WEBM video in your app, download the file and use an in
 
 [Offline evidence explorer](../judge-offline.html) - download the HTML and open in a browser; no Node.js installation required. This is an evidence viewer and interactive hypothetical comparison, not the live Worker or production authorization system.
 
-[Full runnable release](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081829/artifacts/18308950796) - full tested application; requires Node.js 24. [Return to main README](../../README.md).
+[Full runnable release](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52939216326/artifacts/18319816685) - full tested application; requires Node.js 24. [Return to main README](../../README.md).

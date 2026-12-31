@@ -1,60 +1,73 @@
-# Avirat | 3-minute judge demonstration
+# Avirat | Judge demonstration
 
-## 0:00–0:25 — Problem, one person, one lifetime
+Run the current application on Node.js 24 and open the local preview:
 
-Imagine a citizen starting school, visiting a hospital, applying for driving privileges and requesting social assistance. Each office often independently collects identity information and documents. Avirat explores a different workflow: an institution records its own authoritative events once; other institutions receive only the information needed for their mandate. No universal password, no unrestricted database search, and no real data in this demonstration.
-
-## 0:25–0:55 — Show the product
-
-Before starting the timed walkthrough, clone the repository and verify Node.js is version 24 or later. From the repository root:
 ```bash
-node --version
-npm run build
 npm run dev
 ```
-Open http://127.0.0.1:5173. Enter **Citizen sign in → Enter demo citizen**. Show the 16-digit identity number and QR. Open Records → Education; select a grade and show individual subject marks. Open Health or Civil to show detailed records, not just scanned PDFs.
 
-## 0:55–1:35 — Demonstrate actual authorization
+Open http://127.0.0.1:5173. The following three-minute path covers the lifecycle, organization authorization and government decision-support. Spend extra time on the optional detailed checks if the judges ask.
 
-Sign out → Organization → Choose an institution role: Education institution → Enter demonstration → Citizen lookup. Copy the fictional citizen number from the card if necessary; test **1000000000000008**. Choose purpose Admission prerequisite check and target Bachelor’s; click Open permitted information. Point out that the school receives age and allowed academic context, but not date of birth, health, finances or guardian contact. Explain that a unique ID identifies a record; it does not grant access.
+## 0:00–0:40 — One citizen, one lifecycle
 
-## 1:35–2:20 — Demonstrate a complete lifecycle, with real assertions
+From landing, choose **Access citizen portal → Enter demo citizen**. Show the 16-digit number and QR on the identity card; explain that the QR contains an identifier, not authorization. Open Education and select a grade to see subject-level results. Open **Life tasks** for suggested record-review actions derived from the authenticated fictional citizen's authoritative event history. These are not notifications or legal decisions.
 
-In a second terminal (repo root):
+## 0:40–1:05 — Institution scope, not universal disclosure
+
+Sign out → **Organization → Education institution → Enter demonstration → Citizen lookup**. Enter fictional ID **1000000000000008**. Choose **Admission prerequisite check** and target Bachelor's. Open permitted information. Point out that the school receives relevant age/academic context but not unrelated financial, health or guardian information. A stable ID is not permission.
+
+## 1:05–2:20 — Government reports, grounded brief and simulation
+
+Sign out → **Government → National planning official → Enter government demonstration**. Select Education, national scope and forecast year 2027, then **View planning report**.
+
+- Historical fictional birth cohort: 3,732 births in 2022 → 3,483 modelled first-entry pupils in 2027.
+- Illustrative capacity: 117 classrooms at 30 pupils/room, 140 teacher posts at 25 pupils/post and 59 school-site equivalents at 60 pupils/site.
+- Show the **Automatic intelligence brief**, historical series and low/high sensitivity bounds. These are scenario estimates and holdout context, not calibrated confidence intervals or real census data.
+
+Under **Education capacity simulator**, enter hypothetical numbers:
+
+| Field | Demonstration input |
+|---|---:|
+| Existing schools / classrooms / teachers | 25 / 100 / 100 |
+| Proposed schools / classrooms / teachers | 3 / 20 / 25 |
+| School / classroom / teacher unit cost (fictional XCR) | 250000 / 50000 / 10000 |
+| Optional budget (XCR) | 1500000 |
+
+Choose **Run simulation**. The proposed-resource arithmetic totals 2,000,000 XCR, exceeding the fictional budget by 500,000 XCR. Compare the remaining gaps and sensitivity rows. These inputs are entered scenarios, not recorded infrastructure, market rates or a funding approval. School-site equivalents are not a requirement to construct new schools; classrooms and teachers are separate inputs.
+
+## 2:20–3:00 — Trust, country preview, and what is not automated
+
+- In the national appointment, open **Trust quality**. A small demo workspace may have no publishable metrics because the minimum contributor count is 10. This is intentional; absence is not zero or confirmation of accuracy. No individual rows are exposed.
+- Open **Country configuration → Country policy sandbox**. Modify one bounded review threshold or choose a fictional locale/currency preview and inspect example before/after effects. Discard the draft. It is a runtime preview only: there is no policy activation, conversion of money, new authority or change to the underlying records.
+- Explain that the second fictional country is configuration-only. The active policy is immutable during the preview and regional 2017–2026 aggregate history is not live government data.
+
+## Optional: deeper verification in a second terminal
+
 ```bash
+npm run build
 npm run demo:impact
 ```
 
-The script actually invokes the Worker and disposable database. It registers a historical synthetic birth without a name, activates the guardian, registers the chosen name once, issues an enrollment and a subject result (Mathematics 92/100), verifies citizen visibility, and rejects the duplicate result and out-of-domain health write. It also executes 100 scoped lookups across five institution roles and reports local latency percentiles.
+The script invokes the actual Worker and disposable database. It registers a historical synthetic birth before naming, activates the guardian, registers the chosen name, issues enrollment and a subject result (Mathematics 92/100), verifies citizen visibility, rejects the duplicate result and out-of-domain health write, and measures 100 scoped lookups.
 
-**Judge takeaway:** this is a runnable application with real request/response checks, not a UX-only concept.
+In an explicitly hypothetical five-visit age/identity check, manual identity values change from 15 to 5 (66.7% fewer) and required proof copies from five to zero for this specific task. Local Worker/SQLite timings are measured; these are not government processing times, national savings or field research.
 
-## 2:20–2:45 — Impact with explicit assumptions
+```bash
+npm run validate
+npm test
+node scripts/test-local-http.mjs
+```
 
-A hypothetical paper-assisted identity and age check collects three values (identity number, legal name and date of birth), plus one proof copy, for each of five visits. The tested Avirat lookup accepts one identity number and returns only the scoped claims. Comparing these specific workflows gives 15 → 5 manually entered values (66.7% fewer) and five → zero proof copies for the identity and age check. The machine-measured local Worker p50 and p95 are output by the benchmark. These are not observed nationwide savings or real administrative processing times.
+The tests exercise role/domain/owner boundaries, 210 report combinations and 210 grounded briefs, education cost/low-count behavior, citizen-only tasks, immutable country config, preview validation, trust-quality suppression and existing lifecycle regression. Actual desktop/mobile browser tests run through the same entry points.
 
-## 2:45–3:00 — Trust and what comes next
+## Verified source and artifacts
 
-Show GitHub Actions completed successfully; explain the 1,018 existing functional/assurance requests, 36 render-model scenarios, QR checks and new 100-request impact benchmark. State the limits clearly: synthetic, local database, purpose-test policies are illustrative, not a production national identity service. A real pilot needs interoperability, independent security/privacy review, jurisdiction-specific law, inclusive access and load testing. The open engineering evidence is the reason a judge can reproduce the claims.
+- [Public source ZIP](https://github.com/NarendraKadam1801/Avirat-Platform/archive/refs/heads/main.zip) and [actual gallery](media/README.md) are no-login entry points.
+- [Core CI](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52939216326) passed on Linux, Windows and macOS, including fresh extraction and release checksum verification.
+- [Browser CI](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52939216239) passed **10/10** desktop/mobile Chromium tests from [tested source af6f61f](https://github.com/NarendraKadam1801/Avirat-Platform/commit/af6f61f2cf0a3ddcf8e4f0cb91586d14133ac057).
+- [Runnable release and checksum](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52939216326/artifacts/18319816685) and [browser screenshots/recordings/report](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52939216239/artifacts/18318008596) require GitHub sign-in and are subject to retention.
+- [Offline evidence explorer](judge-offline.html) and [48-second video](media/Avirat-Judge-Demo.mp4) document the earlier lifecycle scenario, not a live government forecast. Download the HTML and open locally.
 
-## Reproduce the presentation
+[Government planning method](government-planning.md) · [Connected workflows](intelligence-lifecycle.md) · [Impact method](impact-methodology.md) · [Impact results JSON](demo-impact-results.json) · [Eight-stage Codex evidence](codex-evidence.md) · [Official rules](https://www.geeksforgeeks.org/build-with-codex-access-code)
 
-- [Impact results JSON](demo-impact-results.json)
-- [Codex evidence pack](codex-evidence.md)
-- [Assurance report](assurance-report.md)
-- [CI](https://github.com/NarendraKadam1801/Avirat-Platform/actions)
-- [Official GFG rules](https://www.geeksforgeeks.org/build-with-codex-access-code)
-
-This walkthrough is scripted for a live run. A separate GitHub-hosted browser workflow executes the same application on desktop and mobile Chromium and publishes screenshots and video artifacts; see [Actions](https://github.com/NarendraKadam1801/Avirat-Platform/actions) for actual results. A judge can open the locally running app in their own browser.
-
-### Verified browser and offline evidence
-
-On [source commit efbefa7](https://github.com/NarendraKadam1801/Avirat-Platform/commit/efbefa756b256e884ce55d9ed17778cbe4b25721), [core validation](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081829) passed on Linux, Windows and macOS, including packaging and fresh extraction. The [real browser workflow](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081838) passed all four scenarios: the full application and offline evidence explorer on desktop and mobile Chromium.
-
-- [Download the runnable release and checksum](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081829/artifacts/18308950796)
-- [Download the latest browser screenshots, recordings and report](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081838/artifacts/18309045714)
-- [Browse the actual screenshot gallery and unedited recordings](media/README.md)
-- [Watch the 48-second captioned walkthrough](media/Avirat-Judge-Demo.mp4), edited from earlier actual passing screenshots
-- [Download the offline evidence explorer](judge-offline.html) (GitHub raw-file download; open locally)
-
-GitHub Actions artifacts may require sign-in and are subject to retention. The offline file is evidence replay and a modeled comparison, not a live authorization service.
+No actual government institution, clinical decision, policy rollout, real spending or national-scale performance is verified. The demonstration uses fictional history and explicitly labeled, role-scoped current synthetic workspace statistics.
