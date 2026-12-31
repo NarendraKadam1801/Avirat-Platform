@@ -40,3 +40,7 @@
 [data-theme="dark"] .nav-toggle{background:#1d3032;border-color:var(--line);color:var(--ink)}[data-theme="dark"] .hero-preview{background:#24413f;color:var(--ink)}[data-theme="dark"] .icon{background:#254b43;color:#b7edd0}[data-theme="dark"] .visual-story{background:#172a2c;color:var(--ink)}
 [data-theme="dark"] .academic-table td,[data-theme="dark"] .academic-table th{border-color:#3c5455}
 @media(max-width:480px){.theme-toggle{width:31px;height:31px;font-size:18px!important}.topbar .brand{font-size:19px;gap:5px}.topbar .brand-mark{width:30px;height:30px}.nav .button{font-size:12px;padding:7px 8px}.nav{gap:4px}}
+/* The brand mark is a free-standing shape, never boxed inside an app tile. */
+.brand-mark{background:none!important;border-radius:0!important;box-shadow:none!important}
+[data-theme="dark"] .brand-mark,.sidebar .brand-mark,.footer .brand-mark,.pvc-front .pvc-head img{filter:brightness(1.35) saturate(1.02)}
+.pvc-head img{background:none!important;border-radius:0!important}
