@@ -1,0 +1,1 @@
+CREATE TABLE IF NOT EXISTS demo_detail_seed (owner TEXT PRIMARY KEY, version INTEGER NOT NULL, seeded_at TEXT NOT NULL);

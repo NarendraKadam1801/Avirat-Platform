@@ -23,11 +23,11 @@ const cat=await req("/api/catalog");assert.equal(Object.keys(cat.types).length,1
 await req("/api/citizen/records",undefined,401);
 await demo("citizen");
 assert.equal((await req("/api/me")).person.id,"NID-DEMO-2048");
-assert.equal((await req("/api/citizen/records")).records.length,6);
+const fullDemo=(await req("/api/citizen/records")).records;assert.equal(new Set(fullDemo.map(r=>r.domain)).size,18);assert.ok(fullDemo.length>=35);assert.equal(fullDemo.find(r=>r.id==="FIX-civil-2005-06-18").payload.birthTime,"09:15");assert.ok(fullDemo.some(r=>r.payload.subject_code==="MATH"&&r.payload.class_grade==="Grade 10"));
 await req("/api/org/search",{id:"NID-DEMO-2048"},403);
 const correction=await req("/api/citizen/correction",{recordId:"FIX-education-2025-05-28",reason:"Synthetic correction"},201);
 await demo("organization","education");
-let x=await req("/api/org/search",{id:"NID-DEMO-2048"});assert.equal(x.records.length,2);assert.equal(x.person.dob,undefined);
+let x=await req("/api/org/search",{id:"NID-DEMO-2048"});assert.ok(x.records.length>=10);assert.equal(x.person.dob,undefined);
 await req("/api/org/record",{citizenId:"NID-DEMO-2048",domain:"revenue",occurredAt:"2026-01-01",payload:{}},403);
 let rec=await req("/api/org/record",{citizenId:"NID-DEMO-2048",domain:"education",occurredAt:"2026-01-01",payload:{qualification:"Example Credential",level:"Master's",result:"3.8",scale:"4.0"}},201);
 let ver=await req("/api/org/record",{citizenId:"NID-DEMO-2048",domain:"education",occurredAt:"2026-01-01",previousId:rec.id,payload:{qualification:"Example Credential",level:"Master's",result:"3.9",scale:"4.0"}},201);assert.equal(ver.version,2);
@@ -87,7 +87,7 @@ await req("/api/org/record",{citizenId:birth.id,domain:"education",occurredAt:"2
 await demo("organization","property");
 await req("/api/org/record",{citizenId:"NID-DEMO-2048",domain:"property",occurredAt:"2026-01-01",payload:{asset:"Fictional home",reference:"PROP-1",interest:"Ownership",share:"50",state:"Active",valuation:"1000",currency:"INR",valuation_date:"2026-01-01",valuation_basis:"Assessed"}},201);
 await demo("citizen");
-assert.equal((await req("/api/citizen/financial-overview")).reportedAssetSubtotalByCurrency.INR,500);
+assert.equal((await req("/api/citizen/financial-overview")).reportedAssetSubtotalByCurrency.INR,1000500);
 await req("/api/citizen/nominee",{beneficiaryId:birth.id,assetRef:"NOT-OWNED",sharePercent:"25"},404);
 await req("/api/citizen/nominee",{beneficiaryId:"NID-DEMO-2048",assetRef:"PROP-1",sharePercent:"25"},400);
 const nominee=await req("/api/citizen/nominee",{beneficiaryId:birth.id,assetRef:"PROP-1",sharePercent:"25"},201);
