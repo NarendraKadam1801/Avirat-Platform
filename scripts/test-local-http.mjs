@@ -31,7 +31,9 @@ try{
  assert.equal((await call('/api/demo',{'Content-Type':'application/json',Origin:base,'Transfer-Encoding':'chunked'},large)).status,413);
  const invalid=spawn(process.execPath,['scripts/dev.mjs','--port','0','--host','0.0.0.0'],{stdio:'ignore'});
  const [code]=await once(invalid,'exit');assert.equal(code,1);
- console.log('PASS: 8 live HTTP local-harness checks: valid loopback, invalid Host, denied origin/forwarded headers, normal login, fixed-length/chunked limits, and nonloopback binding rejected.');
+ const ambiguous=spawn(process.execPath,['scripts/dev.mjs','--port','0','--host','localhost'],{stdio:'ignore'});
+ const [ambiguousCode]=await once(ambiguous,'exit');assert.equal(ambiguousCode,1);
+ console.log('PASS: 9 live HTTP local-harness checks: valid loopback, invalid Host, denied origin/forwarded headers, normal login, fixed-length/chunked limits, and nonliteral/wildcard binding rejected.');
 }finally{
  clearTimeout(timeout);
  child.kill('SIGTERM');

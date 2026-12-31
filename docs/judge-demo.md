@@ -6,8 +6,9 @@ Imagine a citizen starting school, visiting a hospital, applying for driving pri
 
 ## 0:25–0:55 — Show the product
 
-From the repository root:
+Before starting the timed walkthrough, clone the repository and verify Node.js is version 24 or later. From the repository root:
 ```bash
+node --version
 npm run build
 npm run dev
 ```
@@ -15,7 +16,7 @@ Open http://127.0.0.1:5173. Enter **Citizen sign in → Enter demo citizen**. Sh
 
 ## 0:55–1:35 — Demonstrate actual authorization
 
-Sign out; enter the demo Education organization. Copy the fictional citizen number from the card if necessary; test **1000000000000008**. Open the permitted information. Point out that the school receives age and allowed academic context, but not date of birth, health, finances or guardian contact. Explain that a unique ID identifies a record; it does not grant access.
+Sign out → Organization → Choose an institution role: Education institution → Enter demonstration → Citizen lookup. Copy the fictional citizen number from the card if necessary; test **1000000000000008**. Choose purpose Admission prerequisite check and target Bachelor’s; click Open permitted information. Point out that the school receives age and allowed academic context, but not date of birth, health, finances or guardian contact. Explain that a unique ID identifies a record; it does not grant access.
 
 ## 1:35–2:20 — Demonstrate a complete lifecycle, with real assertions
 
@@ -41,7 +42,7 @@ Show GitHub Actions completed successfully; explain the 1,018 existing functiona
 - [Impact results JSON](demo-impact-results.json)
 - [Codex evidence pack](codex-evidence.md)
 - [Assurance report](assurance-report.md)
-- [CI](https://github.com/NarendraKadam1801/Avirat-Platform/actions)
+- [CI](https://github.com/NarendraKadam1801/avirat-platform/actions)
 - [Official GFG rules](https://www.geeksforgeeks.org/build-with-codex-access-code)
 
-This walkthrough is scripted for a live run, not a recording. The local browser preview was not reachable from the remote automation browser; deterministic UI render-model checks and API walkthrough were executed successfully. A judge can open the locally running app using their own browser.
+This walkthrough is scripted for a live run. A separate GitHub-hosted browser workflow executes the same application on desktop and mobile Chromium and publishes screenshots and video artifacts; see [Actions](https://github.com/NarendraKadam1801/Avirat-Platform/actions) for actual results. A judge can open the locally running app in their own browser.

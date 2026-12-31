@@ -13,7 +13,7 @@ const env={DB:{prepare:s=>new Stmt(s),batch:async stm=>{db.exec("BEGIN");try{con
 const arg=key=>{const i=process.argv.indexOf(key);return i>=0?process.argv[i+1]:undefined};
 const port=Number(arg("--port")??process.env.PORT??5173);
 const bindHost=arg("--host")||"127.0.0.1";
-if(!["127.0.0.1","::1","localhost"].includes(bindHost)){
+if(!["127.0.0.1","::1"].includes(bindHost)){
   console.error("Local synthetic demo must bind to loopback.");process.exit(1);
 }
 if(!Number.isInteger(port)||port<0||port>65535){console.error("Invalid local port.");process.exit(1);}

@@ -89,3 +89,9 @@ Official contest requirements: https://www.geeksforgeeks.org/build-with-codex-ac
 ### Browser CI iteration 1
 
 [First real-browser run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52907083723) launched Chromium on desktop and mobile, successfully entered the citizen portal, then failed both tests because a selector matched both the sidebar "All records" and "View all" button. The actual error was a Playwright strict-mode violation. Kept the assertions and scoped test locators to the named navigation landmark; adjusted click handling to retain focus while a busy action is in progress. The 36 render-model checks passed again. The revised real-browser run must be checked before claiming it passes.
+
+### Browser CI iteration 2 and two completed review passes
+
+[Second browser run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52907276144) progressed through sector navigation and the Grade 10 filter, but failed because the test expected 92/100 (the Grade 12 Mathematics fixture) rather than the actual Grade 10 Mathematics mark of 94/100. Corrected the fixture assertion without weakening the grade check; added a negative Grade 12 assertion and validation of the real admission API response, not just the rendered labels. The unchanged core validation run succeeded.
+
+Two independent read-only reviews were completed with deliberately distinct configured reasoning efforts: high for security and low for editorial review. See [recorded review trace and fixes](review-trace.md). Security review prompted enforcement of literal loopback bind addresses and ninth HTTP test; local all nine passed. Editorial review prompted clearer standalone demo steps and directions to actual CI artifacts. Model identifiers were not exposed, so they are not invented.

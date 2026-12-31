@@ -25,8 +25,9 @@ test('real browser: citizen records, identity, accessible navigation, scoped ins
  await expect(page.getByRole('heading',{name:'Education & qualifications'})).toBeVisible();
  await page.getByLabel('Grade / class / academic level').focus();
  await page.getByLabel('Grade / class / academic level').selectOption('Grade 10');
- await expect(page.getByRole('table').getByText('92 / 100',{exact:true}).first()).toBeVisible();
+ await expect(page.getByRole('table').getByText('94 / 100',{exact:true}).first()).toBeVisible();
  await expect(page.locator('#educationGrade')).toBeFocused();
+ await expect(page.getByRole('table').getByText('Grade 12',{exact:true})).toHaveCount(0);
  await page.screenshot({path:testInfo.outputPath('03-grade-results.png')});
  await page.getByRole('navigation',{name:'Workspace navigation'}).getByRole('button',{name:'Digital identity',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Digital identity'})).toBeVisible();
@@ -47,7 +48,16 @@ test('real browser: citizen records, identity, accessible navigation, scoped ins
  await page.getByLabel('Unique citizen number').fill('1000000000000008');
  await page.getByLabel('Purpose of access').selectOption('admission');
  await page.getByLabel('Target admission level (for admission check)').selectOption("Bachelor's");
+ const lookupResponse=page.waitForResponse(r=>r.url().endsWith('/api/org/search')&&r.request().method()==='POST');
  await page.getByRole('button',{name:'Open permitted information'}).click();
+ const lookup=await lookupResponse;
+ expect(lookup.status()).toBe(200);
+ const scoped=await lookup.json();
+ expect(scoped.person.id).toBe('1000000000000008');
+ expect(scoped.person).toHaveProperty('age');
+ for(const restricted of ['dob','guardianEmail','guardianPhone','place'])expect(scoped.person).not.toHaveProperty(restricted);
+ expect(scoped.records.every(r=>r.domain==='education')).toBe(true);
+ expect(scoped.claims.map(c=>c.label).join(" ")).not.toMatch(/blood group|guardian phone|tax|income/i);
  await expect(page.getByRole('heading',{name:'Purpose-limited information'})).toBeVisible();
  await expect(page.getByText('Completed age (years)',{exact:true})).toBeVisible();
  await expect(page.getByText('Date of birth',{exact:true})).toHaveCount(0);
