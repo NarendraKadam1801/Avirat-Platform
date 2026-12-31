@@ -1,0 +1,7 @@
+# Consistent source line endings on all supported development systems.
+* text=auto eol=lf
+*.mp4 binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.zip binary

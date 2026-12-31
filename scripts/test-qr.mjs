@@ -3,9 +3,18 @@ import assert from 'node:assert/strict';
 import vm from 'node:vm';
 const bundle=readFileSync('dist/server/index.js','utf8');
 const script=JSON.parse(bundle.match(/^const JS = (.*);$/m)[1]);
-const funcs=script.slice(0,script.indexOf('"use strict";\nconst app='));
-const context=vm.createContext({});
-vm.runInContext(funcs+'\nthis.makeQR=identityQR',context);
+function qrContext(source) {
+ const boundary=source.search(/"use strict";\r?\nconst app=/);
+ assert.ok(boundary>0,'QR bundle must contain the expected application boundary');
+ const context=vm.createContext({});
+ vm.runInContext(source.slice(0,boundary)+'\nthis.makeQR=identityQR',context);
+ return context;
+}
+const context=qrContext(script);
+// A Windows checkout may use CRLF; this must also work with either line ending.
+const lf=script.replace(/\r\n/g,'\n');
+const crlf=lf.replace(/\n/g,'\r\n');
+assert.equal(qrContext(lf).makeQR('1000000000000008'),qrContext(crlf).makeQR('1000000000000008'));
 for(const id of ['1000000000000008','2345678912345678','NID-DEMO-2048','NID-01234567-89ABCDEF-01234567-89ABCDEF','ORG-FFFFFFFF-FFFFFFFF-FFFFFFFF-FFFFFFFF']){
  const svg=context.makeQR(id);
  const span=Number(svg.match(/viewBox="0 0 (\d+) \d+"/)[1]);
