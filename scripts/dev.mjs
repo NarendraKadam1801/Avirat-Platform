@@ -8,7 +8,7 @@ const {default:worker}=await import("../dist/server/index.js");
 const db=new DatabaseSync(":memory:");
 for(const file of readdirSync("drizzle").filter(x=>x.endsWith(".sql")).sort())db.exec(readFileSync("drizzle/"+file,"utf8"));
 class Stmt{constructor(sql,args=[]){this.sql=sql;this.args=args}bind(...args){return new Stmt(this.sql,args)}async first(){return db.prepare(this.sql).get(...this.args)??null}async all(){return{results:db.prepare(this.sql).all(...this.args)}}async run(){return db.prepare(this.sql).run(...this.args)}}
-const env={DB:{prepare:s=>new Stmt(s),batch:async stm=>{db.exec("BEGIN");try{const r=[];for(const s of stm)r.push(await s.run());db.exec("COMMIT");return r}catch(e){db.exec("ROLLBACK");throw e}}}};
+const env={DB:{prepare:s=>new Stmt(s),batch:async stm=>{db.exec("BEGIN");try{const r=stm.map(s=>db.prepare(s.sql).run(...s.args));db.exec("COMMIT");return r}catch(e){db.exec("ROLLBACK");throw e}}}};
 const arg=key=>{const i=process.argv.indexOf(key);return i>=0?process.argv[i+1]:undefined};
 const port=Number(arg("--port")||process.env.PORT||5173);
 const bindHost=arg("--host")||"127.0.0.1";
