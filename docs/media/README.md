@@ -57,4 +57,4 @@ If GitHub doesn't play a WEBM video in your app, download the file and use an in
 
 [Offline evidence explorer](../judge-offline.html) - download the HTML and open in a browser; no Node.js installation required. This is an evidence viewer and interactive hypothetical comparison, not the live Worker or production authorization system.
 
-[Full runnable release](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747115/artifacts/18308530807) - full tested application; requires Node.js 24. [Return to main README](../../README.md).
+[Full runnable release](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081829/artifacts/18308950796) - full tested application; requires Node.js 24. [Return to main README](../../README.md).

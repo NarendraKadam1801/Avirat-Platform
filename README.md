@@ -1,134 +1,151 @@
-# Avirat | One identity, a lifetime of trusted records
+# Avirat
 
-**A functional, synthetic-data prototype of document-free digital public infrastructure.**
-Built with Codex for GeeksforGeeks' Build with Codex challenge.
+**One identity. A lifetime of trusted records.**
 
-Avirat means continuous (अविरत). Its goal is to let authorized institutions record life events once, rather than ask citizens to carry the same documents from office to office. This is a research and demonstration prototype, not an official identity system.
+A functional digital public infrastructure prototype built with Codex for GeeksforGeeks' Build with Codex challenge. Avirat (अविरत) means continuous: authorized institutions record life events once, and citizens access the resulting structured records through one stable identity.
+
+> **Fictional data only.** Avirat is a working research prototype, not an official identity system or a production government service.
 
 ## See Avirat in action
 
-**[Watch the 48-second demo video](docs/media/Avirat-Judge-Demo.mp4)** · **[Browse all screenshots and raw browser recordings](docs/media/README.md)** · **[Download the offline judge explorer](docs/judge-offline.html)**
+**[48-second walkthrough](docs/media/Avirat-Judge-Demo.mp4)** · **[Screenshot gallery and unedited browser recordings](docs/media/README.md)** · **[Offline interactive evidence explorer](docs/judge-offline.html)**
 
-These are real captures from the passing automated Chromium tests, using fictional records. Desktop and mobile views, the digital identity card, educational results and purpose-limited institutional lookup are shown.
+![Avirat landing page, captured during a passing desktop browser test](docs/media/screenshots/desktop-01-landing.jpg)
 
-![Avirat landing page from the passing browser test](docs/media/screenshots/desktop-01-landing.jpg)
-
-| Digital identity card | Subject-wise academic results |
+| Digital identity card (dark mode) | Grade-wise academic records |
 | --- | --- |
-| ![Dark-mode identity card](docs/media/screenshots/desktop-04-identity-dark.jpg) | ![Grade selector and marks](docs/media/screenshots/desktop-03-grade-results.jpg) |
+| ![Actual digital identity card screenshot](docs/media/screenshots/desktop-04-identity-dark.jpg) | ![Actual grade selector and subject result screenshot](docs/media/screenshots/desktop-03-grade-results.jpg) |
 
-**[See the offline explorer screenshot](docs/media/screenshots/desktop-offline-judge.jpg)** · [Full browser testing evidence](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747106) · [Verified runnable release](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52911747115/artifacts/18308530807).
+All previews are actual synthetic-data browser captures. The captioned MP4 is an edited walkthrough of earlier passing screenshots; the gallery includes the unedited browser recordings and original capture provenance.
 
-## Try the evidence without installation
+## Why this matters
 
-**[Download the self-contained offline judge HTML](docs/judge-offline.html)** (on the GitHub file page, choose the download raw file button, then open the downloaded HTML in a browser). No server, account, or personal data is needed. It replays the recorded lifecycle assertions and lets judges vary the assumptions of the transparent identity-entry comparison. The page has no network dependencies; it is explicitly an evidence viewer, not a substitute for running the live Worker or a legal authorization system.
+A child is born without a name. Years later, that citizen applies to school, receives medical care or proves eligibility for a public service. Each institution may demand the same identity details again. Avirat explores a different model: capture an event at its authoritative source, preserve its history, and disclose only what a requesting institution needs for its authorized purpose.
 
-## The problem
+Unlike a document wallet alone, Avirat focuses on structured, domain-specific lifecycle records and permission-bound workflows. It complements existing identity and data exchange systems instead of claiming to replace them. [Positioning and interoperability](docs/positioning.md).
 
-Birth registration, school admissions, eligibility checks and changes to civil records often involve duplicated forms, manual document validation and repeated data entry. Existing digital identity and document wallets solve parts of this problem. Avirat explores how structured lifecycle events, scoped access, traceable corrections and a stable identifier can work together.
+## Try it in under three minutes
 
-## What is implemented
+**No installation:** Download [the offline judge HTML](docs/judge-offline.html) using GitHub's raw-file download button. Open the file in your browser. It replays recorded lifecycle assertions and lets you adjust the explicitly hypothetical identity-entry comparison, with no network dependencies. [See the actual offline explorer screenshot](docs/media/screenshots/desktop-offline-judge.jpg). This is evidence, not a live authorization system.
 
-- Citizen and institution portals with light and dark themes, a sector-based dashboard and detailed structured records across 18 institutional domains.
-- Newborn registration before naming, synthetic guardian activation and one-time naming, including twins and duplicate checks.
-- 16-digit citizen/organization numbers with check digits and a QR representation containing only the number.
-- Institution approval, purpose-limited lookups and domain-specific record issuance; educators receive age and relevant academic information, not unrelated sensitive data.
-- Grade- and subject-wise results, civil and health events, employment, finance and property records, nominee declarations, eligibility and correction requests.
-- Audit activity, record supersession/revocation, integrity receipts, input validation and local concurrency/failure recovery tests.
+**Full application:** [Run the actual prototype](#run-locally-judge-friendly). You can use the [tested release ZIP](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081829/artifacts/18308950796) or clone the source. The local demo needs Node.js 24 and npm, no external accounts or runtime npm packages.
 
-All demonstration information is fictional. Email/SMS delivery, government integrations, statutory entitlements and real asset transfers are **not** implemented.
+## What works today
+
+| Lifecycle and record workflows | Privacy and engineering |
+| --- | --- |
+| Newborn identity before naming, guardian activation, one-time naming, twins and duplicate checks | 16-digit citizen/organization numbers with check digits; QR contains only the identifier |
+| Citizen dashboard with detailed education, health, civil, employment, finance, property and other records across 18 institutional domains | Purpose-limited and role-scoped institution lookup; school sees age and relevant academic information rather than unrelated sensitive details |
+| Grade- and subject-wise academic results, eligibility, nominee declarations and correction requests | Institution approval, input validation, traceable record corrections, revocation, integrity receipts and audit activity |
+| Citizen, institution and administration portals; responsive navigation, light and dark themes | Local concurrency, failure recovery, browser automation, reproducible builds and cross-platform packaging |
 
 ## Run locally (judge-friendly)
 
-Requirements: Node.js 24 and npm; Git is optional if you download the source ZIP. The prototype has no runtime npm package dependencies. Optional browser QA uses pinned Playwright in CI. The build and local server use Node.js directly, without requiring Bash. Run in a local terminal:
+Install **Node.js 24** (which includes npm). Choose either:
+
+- [Download the current source ZIP](https://github.com/NarendraKadam1801/Avirat-Platform/archive/refs/heads/main.zip) and extract it.
+- Clone the repository (Git is only required for this option):
 
 ```bash
 git clone https://github.com/NarendraKadam1801/Avirat-Platform.git avirat
 cd avirat
-npm run build
-npm run validate
-npm test
+```
+
+In a terminal at the extracted or cloned project's root:
+
+```bash
 npm run dev
 ```
 
-Open **http://127.0.0.1:5173**. The default local server uses a disposable, in-memory SQLite database and synthetic identity headers. Do not expose it to the public internet or use it for real information. Restarting the server resets the workspace. Stop with Ctrl+C.
+The dev command builds and starts the synthetic, loopback-only application. Open **http://127.0.0.1:5173**. Stop with Ctrl+C; restarting resets the disposable SQLite data. Do not expose this server publicly or enter real information.
 
-### Three-minute demo
+### Demonstrate the lifecycle
 
-1. From the landing page, enter the citizen portal and choose **Enter demo citizen**.
-2. View the identity card and QR number, then open records and select Education. Choose a grade and inspect subject-level results.
-3. Sign out. Open the organization portal and choose a demo institution. Use the synthetic citizen number, inspect the scoped information and try the relevant record workflow.
-4. Explore the hospital birth registration workflow and civil naming; use invented values only. Sign out and try the administration demo to review institution approval.
+1. Choose **Access citizen portal → Enter demo citizen**. View the identity card and QR; open **All records → Education** and select a grade.
+2. Sign out. Choose **Organization → Education institution → Enter demonstration**.
+3. Open **Citizen lookup**, enter the fictional ID `1000000000000008`, choose **Admission prerequisite check** and target **Bachelor's**. Inspect the scoped information.
+4. Explore birth registration and institutional record workflows with invented values. See the complete [three-minute judge walkthrough](docs/judge-demo.md).
 
-## Architecture
+## Demonstrable impact
 
-```text
-Citizen / institution / administrator browser
-    |  HTTP + session, validation and role checks
-    v
-Worker API (JavaScript ES modules)
-    |  tenant-scoped queries, transactions and audit events
-    v
-D1-compatible SQLite schema and seven migrations
-```
+| Measure | Hypothetical paper-assisted baseline | Tested Avirat lookup |
+| --- | ---: | ---: |
+| Identity values entered across five visits | 15 | 5 |
+| Identity proof copies for that task | 5 | 0 |
 
-The hosted prototype relies on its hosting platform's authenticated owner boundary. The portable local harness deliberately simulates this boundary and is for demonstration/testing only. The included generic hosting manifest is a template, not a deployment credential.
-
-## Demonstrate and measure impact
-
-Start with the [three-minute judge walkthrough](docs/judge-demo.md). To run the verified lifecycle and impact demonstration without a browser, execute:
+**66.7% fewer manually entered identity values** in this declared five-visit scenario. This is count-based arithmetic, not observed government or nationwide savings. The benchmark also executed **100 scoped lookup requests**, measured local Worker/SQLite request latency, and verified an unnamed birth, activation, naming, school enrollment/result, duplicate rejection (409) and an unauthorized health write rejection (403).
 
 ```bash
 npm run build
 npm run demo:impact
 ```
 
-In a declared simulated identity-and-age workflow across five institutions, manually entered identity values decrease from 15 to 5 (66.7% fewer) and required copies from 5 to 0. The script verifies 100 scoped lookups and measures local request latency; it also creates a synthetic birth, activates and names the citizen, issues school records and rejects duplicate and out-of-domain writes. See [methodology](docs/impact-methodology.md) and [actual results](docs/demo-impact-results.json). These are not measured nationwide savings.
+[Comparison methodology](docs/impact-methodology.md) · [Recorded benchmark JSON](docs/demo-impact-results.json)
 
-## Browser and local security verification
+## Verified engineering evidence
 
-The [real browser workflow](.github/workflows/browser.yml) runs the public landing page, citizen portal, all-sector navigation, grade selector, identity QR, keyboard focus, dark mode and purpose-limited organization lookup on desktop and mobile Chromium. It records test videos, screenshots and the report as GitHub Actions artifacts; see [Actions](https://github.com/NarendraKadam1801/Avirat-Platform/actions) for observed outcomes. The [local HTTP harness test](scripts/test-local-http.mjs) enforces loopback-only binding, denies untrusted Host and Origin, ignores forwarding headers, and rejects oversized bodies. These checks do not constitute independent security certification.
+The most recent completed validation of the gallery-bearing source, commit [`efbefa7`](https://github.com/NarendraKadam1801/Avirat-Platform/commit/efbefa756b256e884ce55d9ed17778cbe4b25721), produced:
 
+| Automated evidence | Verified result |
+| --- | --- |
+| Core regression and assurance | 125 + 893 = 1,018 API/HTTP-equivalent requests, including expected failure cases |
+| Render-model tests and QR decoding | 36 render scenarios; QR payload decoding passed |
+| Actual Chromium browser tests | 4/4 passed: full app and offline explorer on desktop and mobile |
+| Local HTTP boundary and build tests | 9 live HTTP checks; reproducible build passed |
+| Cross-platform validation and packaging | Linux, Windows and macOS passed; extracted archive builds and runs; SHA-256 checksum supplied |
 
-### Verified browser evidence
+**[Core CI run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081829)** · **[Browser CI run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081838)** · **[Runnable release and checksum](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081829/artifacts/18308950796)** · **[Browser screenshots, recordings and HTML report](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52913081838/artifacts/18309045714)**
 
-[Desktop and mobile Chromium both passed](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52907533837) (2/2 scenarios). [Download the actual screenshot, browser recording and report artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52907533837/artifacts/18306054119), generated by the isolated GitHub runner. [Core validation also passed](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52907533839) on [tested source commit a5f82f4](https://github.com/NarendraKadam1801/Avirat-Platform/commit/a5f82f46d37ce8ecc9b716dd56fb238891951ec5). The artifact may require a GitHub login and expires under GitHub's retention policy; the repository includes repeatable browser tests.
+CI evidence is tied to the tested source commit; artifacts may require GitHub sign-in and expire under its retention policy. Repository media and [current source ZIP](https://github.com/NarendraKadam1801/Avirat-Platform/archive/refs/heads/main.zip) remain alternative entry points. [All GitHub Actions runs](https://github.com/NarendraKadam1801/Avirat-Platform/actions).
 
-## Repository
+Reproduce the checks locally:
 
-| Path | Purpose |
-|---|---|
-| worker/ | Worker API, UI, styles and QR support |
-| drizzle/ | Seven ordered SQL schema migrations |
-| scripts/ | Build, development harness, artifact validation and tests |
-| docs/ | Lifecycle design, reliability, assurance and Codex evidence |
-| .github/workflows/ci.yml | Automated build, validation and regression checks |
-| AGENTS.md | Repository-specific guidance for coding agents |
+```bash
+npm run build
+npm run validate
+npm test
+node scripts/test-local-http.mjs
+node scripts/test-reproducible-build.mjs
+```
 
-[Positioning and interoperability](docs/positioning.md) compares Avirat with existing public-infrastructure foundations and describes a realistic pilot path.
+The [core CI workflow](.github/workflows/ci.yml) also tests the release archive. [Browser workflow](.github/workflows/browser.yml) installs pinned test-only Playwright and records evidence. [Assurance report](docs/assurance-report.md) documents the regression scope. These are synthetic tests, not certification or national-scale load measurements.
 
-## Hackathon submission
+## Architecture
 
-- [Official Build with Codex challenge rules](https://www.geeksforgeeks.org/build-with-codex-access-code)
-- [Eight-stage Codex evidence and model-use record](docs/codex-evidence.md)
-- [GitHub Actions validation](https://github.com/NarendraKadam1801/Avirat-Platform/actions)
-- Runnable release: clone or [download the current source ZIP](https://github.com/NarendraKadam1801/Avirat-Platform/archive/refs/heads/main.zip), extract it, then follow the local run instructions above. No external service or account is required for the synthetic demo.
-- [Judging evidence index](docs/judging-index.md): quick links organized by the five official criteria.
-- [Automated release and checksum workflow](.github/workflows/ci.yml): runs validation on Linux, Windows and macOS; when successful it uploads a source ZIP, SHA-256 checksum and source commit and runs the demo from the extracted archive. Check actual run status before relying on the artifact.
+```text
+Citizen / institution / administrator browser
+                   |
+             HTTP + session
+                   v
+      JavaScript Worker API
+       validation / role / scope
+                   |
+      D1-compatible SQLite schema
+      transactions / audit history
+```
 
-## Tests and evidence
+Seven ordered database migrations are included. The hosted prototype uses its hosting platform's authenticated owner boundary; the portable local harness deliberately simulates that boundary and must remain local.
 
-Run `npm run build && npm run validate && npm test`. See the [assurance report](docs/assurance-report.md), [fresh test output](docs/test-results.txt) and [Codex evidence pack](docs/codex-evidence.md). Tests run against synthetic data and a local D1-compatible adapter, not production infrastructure.
+| Source | Purpose |
+| --- | --- |
+| [worker](worker/) | API, UI, styles and QR |
+| [drizzle](drizzle/) | SQL schema migrations |
+| [scripts](scripts/) | Build, local server, validation and tests |
+| [docs](docs/) | Lifecycle design, assurance and evidence |
+| [AGENTS.md](AGENTS.md) | Repository-specific coding guidance |
+
+## Hackathon judging evidence
+
+The [judging index](docs/judging-index.md) maps observable work and evidence to the five weighted criteria in the [official Build with Codex challenge rules](https://www.geeksforgeeks.org/build-with-codex-access-code). It is not a self-awarded score.
+
+- [Eight-stage Codex evidence pack](docs/codex-evidence.md)
+- [Review trace and model/effort evidence](docs/review-trace.md), including explicit gaps in historical model identification
+- [Lifecycle design](docs/lifecycle.md)
 
 ## Safety and limitations
 
-A stable ID is not authorization. Do not expose personal data in the QR code, enroll real citizens, collect raw genetic data or deploy the local test server publicly. Receipts are content digests, not independent digital signatures. Legal, security, privacy, accessibility and national-scale operational assurance remain prerequisites for real deployment. See [security boundaries](SECURITY.md).
+A stable ID is not authorization; QR carries an identifier only. Do not enroll real citizens or collect raw genetic data. Receipts are content digests, not independent digital signatures.
 
-Third-party QR code notices and terms are retained in `worker/vendor/qrcode/`. No new open-source license is granted for the remaining project by this submission.
+Real government integrations, SMS/email delivery, legal entitlement decisions, real asset transfers, independent security/privacy audits, jurisdiction-specific policy, inclusive access and population-scale operational validation are **not implemented or certified**. [Security and data boundaries](SECURITY.md) and [path to a responsible pilot](docs/positioning.md) describe the remaining work.
 
-### Final browser proof and competition video
-
-- [Validated source commit](https://github.com/NarendraKadam1801/Avirat-Platform/commit/9d466f09ba6a8f832e20d062d82a70069ef00654): core build, validation, all regression and assurance tests, impact walkthrough and nine live HTTP boundary checks passed ([core run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043005)).
-- [Desktop and mobile Chromium](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043036): two real browser scenarios passed, including the new dark-mode heading color assertion. The final dark-mode screenshot was visually inspected; the heading is now legible.
-- [Original CI screenshot, video and HTML report artifact](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908043036/artifacts/18305298864) (GitHub artifact retention applies).
-- [48-second judge walkthrough video](docs/media/Avirat-Judge-Demo.mp4) is an edited silent still-frame presentation built from the actual passing CI screenshots, with explanatory captions. The unedited automated screen recordings are in the CI artifact. It is not a live deployment or simulated footage masquerading as a browser run.
+Third-party QR code notices and license are retained in [worker/vendor/qrcode](worker/vendor/qrcode/NOTICE.md). No new open-source license is granted for the rest of this project in this submission.
