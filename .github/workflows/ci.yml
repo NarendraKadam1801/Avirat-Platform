@@ -1,4 +1,4 @@
-name: Civeloop validation
+name: Avirat validation
 on:
   push:
   pull_request:

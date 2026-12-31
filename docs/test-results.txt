@@ -1,0 +1,30 @@
+Avirat local verification — 2026-12-31
+v24.24.0
+11.21.3
+git version 2.56.1
+=== BUILD ===
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> build
+> bash scripts/build.sh
+
+=== VALIDATE ===
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> validate
+> node scripts/validate-artifact.mjs
+
+Artifact is valid ESM and exports default.fetch
+=== TEST ===
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> node scripts/test.mjs && node scripts/test-qr.mjs && node scripts/test-assurance.mjs && node scripts/test-ui.mjs
+
+PASS: 125 API checks including access isolation, one-time activation, expiry/reissue logic, field validation, service review, record integrity/revocation and organization approval.
+PASS: QR bitstream decodes exactly to 16-digit, legacy and 128-bit identifiers; redundant sector dropdown removed.
+PASS: authorization matrix, all 18 institution scopes, 17 record types and field-boundary tests (559 HTTP-equivalent requests).
+Avirat operation failed /api/org/record Error internal-error
+Demo enrichment deferred Error
+{"completedRequests":893,"concurrentDistinctBirths":100,"concurrentDuplicateBirths":25,"burstMs":96,"issuedTypes":17,"roles":18,"scope":"local SQLite D1 approximation; no live stress test"}
+PASS: 36 sector/organization render scenarios, public pages, responsive initial sidebar state, theme, identity card, grades, form and escaping checks (render-model tests, not device screenshots).

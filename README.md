@@ -1,27 +1,78 @@
-# Avirat (formerly NationOS) — private synthetic-data reference prototype
+# Avirat | One identity, a lifetime of trusted records
 
-A deployed proof of concept for document-free citizen lifecycle records. It implements a public-facing landing page within a private Site, citizen and institution sign-in, newborn registration with one-time activation, organization approval/suspension, domain-scoped verification and structured record updates, versioned supersession, correction requests, and audit activity, expanded domain records, service requests, record integrity receipts and safe revocation. All data used in the public demo must be fictional.
+**A functional, synthetic-data prototype of document-free digital public infrastructure.**
+Built with Codex for GeeksforGeeks' Build with Codex challenge.
 
-## Run
+Avirat means continuous (अविरत). Its goal is to let authorized institutions record life events once, rather than ask citizens to carry the same documents from office to office. This is a research and demonstration prototype, not an official identity system.
 
-- `npm run build` builds the single Cloudflare Worker ESM bundle and D1 schema migrations.
-- `npm run validate` checks the built artifact exports a fetch handler.
-- `npm test` exercises the Worker against in-memory SQLite through a D1-like adapter. It is not a production D1 integration test.
-- `npm run dev` runs a local-only synthetic identity and in-memory database QA harness. Never use it in production.
+## The problem
 
-The hosted Site depends on the platform's authenticated owner boundary, and the application separates synthetic in-app roles within that workspace. The browser demo entry points are intentional test controls, never production identity onboarding. Parent email/mobile are captured as fictional fields; no outbound delivery occurs. The actual deployment must use independently audited identity proofing and institutional trust onboarding; secure delivery and recovery; privacy and regulatory approval; audited crypto and keys; formal data retention and correction policies; hardened infrastructure; adversarial security tests and sovereign operational assurance before live enrollment.
+Birth registration, school admissions, eligibility checks and changes to civil records often involve duplicated forms, manual document validation and repeated data entry. Existing digital identity and document wallets solve parts of this problem. Avirat explores how structured lifecycle events, scoped access, traceable corrections and a stable identifier can work together.
 
-## Source structure
+## What is implemented
 
-- `worker/index.js`: HTTP API, authorization, validation, password hashing/session management and D1 operations.
-- `worker/page.html`, `worker/style.css`, `worker/client.js`: responsive presentation and role-specific flows.
-- `drizzle/0000_initial.sql`: schema migration.
-- `scripts/test.mjs`: functional and permission test suite.
-- `scripts/dev.mjs`: local-only QA server with synthetic authentication.
-- `scripts/build.sh`: packages the deployable Worker and migrations.
+- Citizen and institution portals with light and dark themes, a sector-based dashboard and detailed structured records across 18 institutional domains.
+- Newborn registration before naming, synthetic guardian activation and one-time naming, including twins and duplicate checks.
+- 16-digit citizen/organization numbers with check digits and a QR representation containing only the number.
+- Institution approval, purpose-limited lookups and domain-specific record issuance; educators receive age and relevant academic information, not unrelated sensitive data.
+- Grade- and subject-wise results, civil and health events, employment, finance and property records, nominee declarations, eligibility and correction requests.
+- Audit activity, record supersession/revocation, integrity receipts, input validation and local concurrency/failure recovery tests.
 
-Architecture reference: NationOS Global Mission-Critical Architecture and Canonical Data Model, version 0.1. The hosted application is not certified, secure for real citizen data, or a government system.
+All demonstration information is fictional. Email/SMS delivery, government integrations, statutory entitlements and real asset transfers are **not** implemented.
 
-## Release 0.2 — Avirat
+## Run locally (judge-friendly)
 
-The demo includes 18 institutional domains, expanded structured fields (including education grade/subject/term and marks, civil events, income, assets, pension, restricted health attestation and optional genetic-screening status/reference without raw DNA), guardian invitation issuance, hashed one-use activation codes and expiry/reissue, human-reviewed service requests, per-record SHA-256 content receipts, versioning/revocation, and aggregate operational metrics. SHA-256 receipts detect mismatches against stored digests but do not protect against an administrator who changes both content and digest; they are not independent signatures. Eligibility rules are illustrative; no rights are automatically granted. All outbound email and SMS remain simulated. Real data and raw genetic profiles are out of scope.
+Requirements: Node.js 24 or later, npm, Bash and Git. The prototype has no npm package dependencies. Run in a local terminal:
+
+```bash
+git clone <repository-url> avirat
+cd avirat
+npm run build
+npm run validate
+npm test
+npm run dev
+```
+
+Open **http://127.0.0.1:5173**. The default local server uses a disposable, in-memory SQLite database and synthetic identity headers. Do not expose it to the public internet or use it for real information. Restarting the server resets the workspace. Stop with Ctrl+C.
+
+### Three-minute demo
+
+1. From the landing page, enter the citizen portal and choose **Enter demo citizen**.
+2. View the identity card and QR number, then open records and select Education. Choose a grade and inspect subject-level results.
+3. Sign out. Open the organization portal and choose a demo institution. Use the synthetic citizen number, inspect the scoped information and try the relevant record workflow.
+4. Explore the hospital birth registration workflow and civil naming; use invented values only. Sign out and try the administration demo to review institution approval.
+
+## Architecture
+
+```text
+Citizen / institution / administrator browser
+    |  HTTP + session, validation and role checks
+    v
+Worker API (JavaScript ES modules)
+    |  tenant-scoped queries, transactions and audit events
+    v
+D1-compatible SQLite schema and seven migrations
+```
+
+The hosted prototype relies on its hosting platform's authenticated owner boundary. The portable local harness deliberately simulates this boundary and is for demonstration/testing only. The included generic hosting manifest is a template, not a deployment credential.
+
+## Repository
+
+| Path | Purpose |
+|---|---|
+| worker/ | Worker API, UI, styles and QR support |
+| drizzle/ | Seven ordered SQL schema migrations |
+| scripts/ | Build, development harness, artifact validation and tests |
+| docs/ | Lifecycle design, reliability, assurance and Codex evidence |
+| .github/workflows/ci.yml | Automated build, validation and regression checks |
+| AGENTS.md | Repository-specific guidance for coding agents |
+
+## Tests and evidence
+
+Run `npm run build && npm run validate && npm test`. See the [assurance report](docs/assurance-report.md), [fresh test output](docs/test-results.txt) and [Codex evidence pack](docs/codex-evidence.md). Tests run against synthetic data and a local D1-compatible adapter, not production infrastructure.
+
+## Safety and limitations
+
+A stable ID is not authorization. Do not expose personal data in the QR code, enroll real citizens, collect raw genetic data or deploy the local test server publicly. Receipts are content digests, not independent digital signatures. Legal, security, privacy, accessibility and national-scale operational assurance remain prerequisites for real deployment. See [security boundaries](SECURITY.md).
+
+Third-party QR code notices and terms are retained in `worker/vendor/qrcode/`. No new open-source license is granted for the remaining project by this submission.
