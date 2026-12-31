@@ -5,6 +5,10 @@ Built with Codex for GeeksforGeeks' Build with Codex challenge.
 
 Avirat means continuous (अविरत). Its goal is to let authorized institutions record life events once, rather than ask citizens to carry the same documents from office to office. This is a research and demonstration prototype, not an official identity system.
 
+## Try the evidence without installation
+
+**[Download the self-contained offline judge HTML](docs/judge-offline.html)** (on the GitHub file page, choose the download raw file button, then open the downloaded HTML in a browser). No server, account, or personal data is needed. It replays the recorded lifecycle assertions and lets judges vary the assumptions of the transparent identity-entry comparison. The page has no network dependencies; it is explicitly an evidence viewer, not a substitute for running the live Worker or a legal authorization system.
+
 ## The problem
 
 Birth registration, school admissions, eligibility checks and changes to civil records often involve duplicated forms, manual document validation and repeated data entry. Existing digital identity and document wallets solve parts of this problem. Avirat explores how structured lifecycle events, scoped access, traceable corrections and a stable identifier can work together.

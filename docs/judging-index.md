@@ -1,6 +1,6 @@
 # Judge's evidence index
 
-Avirat is an independently reviewable, synthetic demonstration of a structured citizen lifecycle. To evaluate the result quickly, begin with the [48-second walkthrough](media/Avirat-Judge-Demo.mp4), then run [the three-minute scenario](judge-demo.md) in your browser.
+Avirat is an independently reviewable, synthetic demonstration of a structured citizen lifecycle. To evaluate the result quickly, begin with the [48-second walkthrough](media/Avirat-Judge-Demo.mp4), then download and open [the standalone offline evidence explorer](judge-offline.html) (GitHub's raw-file download). It visualizes the recorded lifecycle outcomes and lets you calculate the explicitly hypothetical field-entry comparison without installation. Run [the three-minute scenario](judge-demo.md) for actual live Worker authorization.
 
 The [official GFG challenge rules](https://www.geeksforgeeks.org/build-with-codex-access-code) publish five weighted judging criteria. The links below map implementation work and observable results to them. They are not an awarded score.
 

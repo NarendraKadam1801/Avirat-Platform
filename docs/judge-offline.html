@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Avirat | Offline judge evidence</title>
+<style>
+:root{color-scheme:light dark;--bg:#f0f5f2;--panel:#fff;--ink:#142d2a;--muted:#4e6461;--line:#cedcd7;--mint:#d4efe4;--accent:#126757;--warn:#f8e8c6;--warn-text:#654819}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent);overflow-wrap:anywhere}button,input{font:inherit}button{cursor:pointer;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:.6rem .95rem;font-weight:600}button:hover,button[aria-current="step"]{background:var(--mint);border-color:var(--accent)}button:disabled{opacity:.55;cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:3px}header{background:#0e3730;color:#fff;padding:24px max(20px,calc((100% - 1100px)/2));display:flex;align-items:center;gap:14px}header svg{width:48px;height:48px;flex:none}header strong{font-size:1.7rem;line-height:1.2}header small{color:#c8e5dc;display:block;font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}main{max-width:1100px;margin:auto;padding:24px 20px 48px}.hero{padding:6px 0 20px}h1{font-size:clamp(2rem,5.2vw,3.5rem);line-height:1.1;letter-spacing:-.045em;margin:.35em 0}h2{line-height:1.2;margin:0 0 .7rem}h3{margin:.2rem 0 .6rem}.eyebrow{font-size:.79rem;text-transform:uppercase;letter-spacing:.13em;color:var(--accent);font-weight:700}p{margin:.45rem 0 1rem}.lead{max-width:73ch;color:var(--muted)}.scope{background:var(--warn);color:var(--warn-text);border-radius:10px;padding:12px 16px;font-size:.92rem}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}.card,section{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px}.metric{font-size:clamp(1.8rem,4vw,2.7rem);font-weight:750;letter-spacing:-.03em;display:block;color:var(--accent)}.metric-desc{display:block;color:var(--muted);font-size:.9rem}section{margin:20px 0}.steps{display:flex;gap:8px;flex-wrap:wrap;margin:1rem 0}.steps button{min-width:44px}.stage{background:var(--mint);border:1px solid var(--line);border-radius:10px;padding:16px;min-height:135px}.stage .eyebrow{margin:0 0 .2rem}.controls{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px}.controls span{font-size:.85rem;color:var(--muted)}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.slider{width:100%;accent-color:var(--accent);margin:8px 0 18px}.big{font-size:1.1rem;font-weight:700}table{border-collapse:collapse;width:100%;text-align:left}th,td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-size:.8rem}td:not(:first-child),th:not(:first-child){text-align:right}.subtle{font-size:.87rem;color:var(--muted)}.latencies{display:flex;gap:8px;flex-wrap:wrap}.latencies span{padding:8px 12px;border:1px solid var(--line);border-radius:8px}details{padding-top:8px}summary{cursor:pointer;font-weight:600}.links{display:flex;flex-wrap:wrap;gap:10px 24px}footer{max-width:1100px;padding:0 20px 24px;margin:auto;color:var(--muted);font-size:.86rem}.nobr{white-space:nowrap}noscript{display:block;margin:12px;padding:12px;border:2px solid #b35e00}
+@media(max-width:650px){header{padding:18px}main{padding:12px 14px 24px}.cards{grid-template-columns:1fr;gap:8px}.card,section{padding:15px}.grid2{grid-template-columns:1fr}th,td{padding:8px 4px;font-size:.9rem}.controls button{min-width:44px}.stage{min-height:155px}}
+@media(prefers-color-scheme:dark){:root{--bg:#10231f;--panel:#162e29;--ink:#e5f3ed;--muted:#abc3ba;--line:#385a50;--mint:#24483d;--accent:#93dac0;--warn:#4b391b;--warn-text:#f5dfb3}header{background:#0b1f1b}}
+</style>
+</head>
+<body>
+<header><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Avirat brand symbol">
+ <title>Avirat</title>
+ <desc>Two offset sculpted curves, forming a continuous visual rhythm and an open passage between them.</desc>
+ <path fill="#287d70" d="M31.4 3.4C16.7 3.4 4.8 15.2 4.8 29.7c0 8.7 4.3 16.5 10.9 21.3l9.7-10.1c-4.2-2.6-6.9-7.1-6.9-12 0-7.6 6-13.7 13.5-13.7 4.5 0 8.5 2.2 10.9 5.6l10.1-9.3C48 6.5 40.4 3.4 31.4 3.4Z"/>
+ <path fill="#78bfa4" d="M32.6 60.6c14.7 0 26.6-11.8 26.6-26.3 0-8.7-4.3-16.5-10.9-21.3l-9.7 10.1c4.2 2.6 6.9 7.1 6.9 12 0 7.6-6 13.7-13.5 13.7-4.5 0-8.5-2.2-10.9-5.6L11 52.5c5 5 12.6 8.1 21.6 8.1Z"/>
+</svg>
+<div><strong>Avirat</strong><small>Digital public infrastructure</small></div></header>
+<main>
+<div class="hero">
+<p class="eyebrow">Downloadable evidence explorer</p>
+<h1>One identity.<br>A lifetime of trusted records.</h1>
+<p class="lead">Explore the actual recorded outcome of a synthetic birth-to-education journey and adjust the assumptions behind the paper-reduction comparison. No installation, external service, account or personal details are needed.</p>
+<div class="scope" role="note"><strong>Offline evidence, not the live application.</strong> This file replays recorded test outcomes and evaluates a mathematical scenario. It does not issue an identity, check permissions live, or interact with any government system.</div>
+</div>
+<noscript>This page requires JavaScript for navigation and calculation. See docs/demo-impact-results.json for the original test evidence.</noscript>
+<div class="cards" aria-label="Evidence overview">
+<div class="card"><span class="eyebrow">Modelled comparison</span><strong id="entry-reduction" class="metric">66.7%</strong><span class="metric-desc">fewer manual identity values in the declared five-visit scenario</span></div>
+<div class="card"><span class="eyebrow">Recorded API run</span><strong id="lookup-count" class="metric">100</strong><span class="metric-desc">scoped lookup requests verified in the local Worker/SQLite process</span></div>
+<div class="card"><span class="eyebrow">Cross-domain write</span><strong class="metric">403</strong><span class="metric-desc">education institution's unauthorized health record request rejected</span></div>
+</div>
+<section aria-labelledby="journey-title">
+<p class="eyebrow">01 / Recorded outcome</p>
+<h2 id="journey-title">From unnamed birth to school</h2>
+<p class="lead">Each stage below comes from the versioned impact-run result. The original executable sends real requests to the prototype Worker and checks responses, then records the outcome. Here, the outcomes are replayed offline.</p>
+<div id="steps" class="steps" aria-label="Lifecycle steps"></div>
+<div class="stage" aria-live="polite" aria-atomic="true"><p id="step-number" class="eyebrow"></p><h3 id="step-title"></h3><p id="step-result"></p></div>
+<div class="controls"><button id="prev" type="button">Previous</button><span id="step-progress"></span><button id="next" type="button">Next</button></div>
+<details><summary>How scope was tested</summary><p>Five demo institution roles (education, hospital, health, transport and welfare) received an allowed age claim; the impact assertions required each response to exclude date of birth and guardian contacts, and returned records to match the requesting institution's domain. In the lifecycle write tests, the duplicate subject result was rejected (409) and an attempted health write by an education institution was rejected (403).</p></details>
+</section>
+<section aria-labelledby="impact-title">
+<p class="eyebrow">02 / Explicitly hypothetical comparison</p>
+<h2 id="impact-title">How much identity re-entry could be avoided?</h2>
+<div class="grid2">
+<div><label for="visits" class="big">Number of identity checks: <output id="visit-count" for="visits">5</output></label><input id="visits" class="slider" type="range" min="1" max="25" step="1" value="5"><button type="button" id="reset">Reset to tested scenario</button><p class="subtle" id="calc-note">The five-visit comparison matches the recorded scenario. Other values are extrapolations of the arithmetic, not additional API tests.</p></div>
+<div><table aria-label="Modeled identity data comparison"><thead><tr><th scope="col">Burden</th><th scope="col">Paper*</th><th scope="col">Avirat*</th></tr></thead><tbody><tr><td>Manual identity values</td><td id="before-entries">15</td><td id="after-entries">5</td></tr><tr><td>Proof copies</td><td id="before-copies">5</td><td id="after-copies">0</td></tr></tbody></table><p class="big" id="saving" aria-live="polite">10 values and 5 copies avoided (model)</p></div>
+</div>
+<p class="subtle">*The constructed baseline assumes one identity number, one legal name, one date of birth and one proof copy per visit. The prototype accepts one unique identity number with no proof copy for this specific task. Requirements vary by jurisdiction. Not measured government time, cost, nationwide savings or total service burden.</p>
+</section>
+<section aria-labelledby="measurement-title">
+<p class="eyebrow">03 / Measured local snapshot</p>
+<h2 id="measurement-title">Real request timings, bounded evidence</h2>
+<div class="latencies"><span>p50 <strong id="p50"></strong></span><span>p95 <strong id="p95"></strong></span><span>Maximum <strong id="max"></strong></span></div>
+<p class="subtle" id="limitations"></p>
+<p>Re-run the full application and measure it yourself from the project root: <code>npm run build</code> then <code>npm run demo:impact</code>. For the complete browser demo: <code>npm run dev</code> (Node.js 24; runs locally).</p>
+</section>
+<section aria-labelledby="verify-title">
+<p class="eyebrow">04 / Reproduce and inspect</p>
+<h2 id="verify-title">Go beyond the evidence replay</h2>
+<p>These optional external links require network access. The checks and calculations above do not.</p>
+<div class="links"><a href="https://github.com/NarendraKadam1801/Avirat-Platform">Public source and setup</a><a href="https://github.com/NarendraKadam1801/Avirat-Platform/blob/4998b848fb4e15ea69d4e01206ae4e13e18fbce4/docs/demo-impact-results.json">Versioned original JSON</a><a href="https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908261946">Passing core validation</a><a href="https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52908261927">Passing desktop/mobile browser run</a><a href="https://github.com/NarendraKadam1801/Avirat-Platform/blob/4998b848fb4e15ea69d4e01206ae4e13e18fbce4/docs/impact-methodology.md">Comparison methodology</a></div>
+</section>
+</main>
+<footer>Fictional information only. Not an official identity credential, legally validated service, production security certification or population-scale performance claim.</footer>
+<script id="recorded-evidence" type="application/json">
+{
+  "scenario": "One fictional citizen visits five age-authorized institutions.",
+  "institutions": [
+    "education",
+    "hospital",
+    "health",
+    "transport",
+    "welfare"
+  ],
+  "baseline": {
+    "workflow": "Assumed paper-assisted identity+age check",
+    "fieldsPerService": [
+      "national identity number",
+      "legal name",
+      "date of birth"
+    ],
+    "proofCopiesPerService": 1
+  },
+  "prototype": {
+    "workflow": "Actual Avirat scoped lookup",
+    "fieldsPerService": [
+      "unique citizen number"
+    ],
+    "proofCopiesPerService": 0
+  },
+  "before": {
+    "manuallyEnteredValues": 15,
+    "identityProofCopies": 5
+  },
+  "after": {
+    "manuallyEnteredValues": 5,
+    "identityProofCopies": 0
+  },
+  "modeledEntryReductionPct": 66.7,
+  "modeledProofCopyReductionPct": 100,
+  "verifiedScopedLookupRequests": 100,
+  "verifiedLifecycleWalkthrough": [
+    {
+      "step": "Register birth before naming",
+      "result": "16-digit identifier + one-time activation issued"
+    },
+    {
+      "step": "Activate guardian account",
+      "result": "Name remains pending"
+    },
+    {
+      "step": "Register chosen name",
+      "result": "Riya Mira Dev Example; same identifier"
+    },
+    {
+      "step": "Reject repeated naming",
+      "result": "409 conflict"
+    },
+    {
+      "step": "School issues structured enrollment and result",
+      "result": "Grade 1 Mathematics: 92 / 100 visible to citizen"
+    },
+    {
+      "step": "Enforce data integrity and authority",
+      "result": "Duplicate subject result rejected (409); unauthorized health write rejected (403)"
+    }
+  ],
+  "measuredLocalMs": {
+    "p50": 1.69,
+    "p95": 5.54,
+    "max": 20.73
+  },
+  "limitations": "Comparison baseline is an explicit hypothetical workflow, not field research or a claim about all jurisdictions. No claim is made about real administrative processing time. Latency measures local Worker/SQLite calls after warmup, excludes network, logins and people."
+}
+</script>
+<script>
+(function(){
+"use strict";
+const $=id=>document.getElementById(id);
+const evidence=JSON.parse($("recorded-evidence").textContent);
+$("entry-reduction").textContent=evidence.modeledEntryReductionPct+"%";
+$("lookup-count").textContent=evidence.verifiedScopedLookupRequests;
+["p50","p95","max"].forEach(key=>{$(key).textContent=evidence.measuredLocalMs[key].toFixed(2)+" ms";});
+$("limitations").textContent=evidence.limitations;
+const journey=evidence.verifiedLifecycleWalkthrough;
+let current=0;
+const buttons=journey.map((step,index)=>{
+ const el=document.createElement("button");el.type="button";el.textContent=String(index+1);el.setAttribute("aria-label","Step "+(index+1)+": "+step.step);el.addEventListener("click",()=>showStep(index));$("steps").append(el);return el;
+});
+function showStep(next){
+ current=Math.max(0,Math.min(next,journey.length-1));
+ $("step-number").textContent="Recorded step "+(current+1)+" of "+journey.length;
+ $("step-title").textContent=journey[current].step;
+ $("step-result").textContent=journey[current].result;
+ $("step-progress").textContent=(current+1)+" / "+journey.length;
+ $("prev").disabled=current===0;$("next").disabled=current===journey.length-1;
+ buttons.forEach((b,i)=>i===current?b.setAttribute("aria-current","step"):b.removeAttribute("aria-current"));
+}
+$("prev").addEventListener("click",()=>showStep(current-1));
+$("next").addEventListener("click",()=>showStep(current+1));
+showStep(0);
+function calculate(){
+ const n=Number($("visits").value);
+ const before=n*evidence.baseline.fieldsPerService.length;
+ const after=n*evidence.prototype.fieldsPerService.length;
+ const beforeCopies=n*evidence.baseline.proofCopiesPerService,afterCopies=n*evidence.prototype.proofCopiesPerService;
+ $("visit-count").value=String(n);
+ $("before-entries").textContent=String(before);$("after-entries").textContent=String(after);
+ $("before-copies").textContent=String(beforeCopies);$("after-copies").textContent=String(afterCopies);
+ $("saving").textContent=(before-after)+" values and "+(beforeCopies-afterCopies)+(beforeCopies-afterCopies===1?" copy":" copies")+" avoided (model)";
+}
+$("visits").addEventListener("input",calculate);
+$("reset").addEventListener("click",()=>{$("visits").value=String(evidence.institutions.length);calculate();});
+calculate();
+})();
+</script>
+</body>
+</html>
