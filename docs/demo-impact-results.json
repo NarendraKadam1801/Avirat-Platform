@@ -1,0 +1,69 @@
+{
+  "scenario": "One fictional citizen visits five age-authorized institutions.",
+  "institutions": [
+    "education",
+    "hospital",
+    "health",
+    "transport",
+    "welfare"
+  ],
+  "baseline": {
+    "workflow": "Assumed paper-assisted identity+age check",
+    "fieldsPerService": [
+      "national identity number",
+      "legal name",
+      "date of birth"
+    ],
+    "proofCopiesPerService": 1
+  },
+  "prototype": {
+    "workflow": "Actual Avirat scoped lookup",
+    "fieldsPerService": [
+      "unique citizen number"
+    ],
+    "proofCopiesPerService": 0
+  },
+  "before": {
+    "manuallyEnteredValues": 15,
+    "identityProofCopies": 5
+  },
+  "after": {
+    "manuallyEnteredValues": 5,
+    "identityProofCopies": 0
+  },
+  "modeledEntryReductionPct": 66.7,
+  "modeledProofCopyReductionPct": 100,
+  "verifiedScopedLookupRequests": 100,
+  "verifiedLifecycleWalkthrough": [
+    {
+      "step": "Register birth before naming",
+      "result": "16-digit identifier + one-time activation issued"
+    },
+    {
+      "step": "Activate guardian account",
+      "result": "Name remains pending"
+    },
+    {
+      "step": "Register chosen name",
+      "result": "Riya Mira Dev Example; same identifier"
+    },
+    {
+      "step": "Reject repeated naming",
+      "result": "409 conflict"
+    },
+    {
+      "step": "School issues structured enrollment and result",
+      "result": "Grade 1 Mathematics: 92 / 100 visible to citizen"
+    },
+    {
+      "step": "Enforce data integrity and authority",
+      "result": "Duplicate subject result rejected (409); unauthorized health write rejected (403)"
+    }
+  ],
+  "measuredLocalMs": {
+    "p50": 1.69,
+    "p95": 5.54,
+    "max": 20.73
+  },
+  "limitations": "Comparison baseline is an explicit hypothetical workflow, not field research or a claim about all jurisdictions. No claim is made about real administrative processing time. Latency measures local Worker/SQLite calls after warmup, excludes network, logins and people."
+}

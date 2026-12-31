@@ -12,12 +12,12 @@ The source history contains fourteen historical development snapshots from 29 De
 |---|---|---|
 | 1. Understand | Identify duplicated paperwork, unreliable cross-institution verification and fragmented life-event data. | Owner clarified that Avirat must be a structured, document-free lifecycle system, not a scanned-document wallet. [Lifecycle requirements](lifecycle.md). |
 | 2. Plan | Design a citizen and institution flow; define authority, identity, corrections, data access boundaries, and database migrations. | Owner requested newborn registration before naming, parent activation, 16-digit IDs, minimal-card data, role-scoped disclosures and no unnecessary fields. [Lifecycle design](lifecycle.md), [disclosure policy](../worker/disclosure-notes.md), [migrations](../drizzle/). |
-| 3. Build | Implement Worker API, D1 schema, responsive portals, domain-specific record screens, enrollment, authentication and QR generation. Iterate based on owner review. | Owner rejected the boxed A logo and redundant verified badges; approved the standalone continuity symbol and requested actual sector-level fields and grade selection. [UI and API](../worker/), [README](../README.md), [history](https://github.com/NarendraKadam1801/avirat-platform/commits/main/). |
+| 3. Build | Implement Worker API, D1 schema, responsive portals, domain-specific record screens, enrollment, authentication and QR generation. Iterate based on owner review. | Owner rejected the boxed A logo and redundant verified badges; approved the standalone continuity symbol and requested actual sector-level fields and grade selection. [UI and API](../worker/), [README](../README.md), [history](https://github.com/NarendraKadam1801/Avirat-Platform/commits/main/). |
 | 4. Test | Run disposable database-backed API checks, permission and input validation, concurrency, QR decoding, render-model and failure-injection tests. | 125 regression API requests + 893 assurance requests, 36 UI scenarios; expected rejected calls and deliberate failures are not unexpected errors. [Test log](test-results.txt), [suite](../scripts/). |
 | 5. Review | Investigate failures and examine security boundaries. Correct old workspace seed/type mismatch, malformed input handling, idempotency and stale updates; review public source for private identifiers. | Local simulation is not national-scale load testing. Authentication, legal eligibility, external integrations and production safety remain separate gates. [Reliability](reliability.md), [assurance report](assurance-report.md), [security boundaries](../SECURITY.md). |
 | 6. Document | Explain architecture, data model, developer workflow, testing, limitations and project history. | Owner required a functional government-oriented design that is understandable and reproducible. [README](../README.md), [AGENTS.md](../AGENTS.md), this evidence pack. |
-| 7. Ship | Package portable Node.js runnable prototype, import historical source snapshots to owner-controlled GitHub, and verify the main branch. | Published verified private repository on 31 December; owner's later instruction authorizes public competition release. [Repository](https://github.com/NarendraKadam1801/avirat-platform), [verified initial CI run](https://github.com/NarendraKadam1801/avirat-platform/actions/runs/52904226222). |
-| 8. Automate | Add repeatable build scripts, schema migration loading, artifact checks, QR verification, API assertions, coverage scenarios and automatic GitHub CI on push/PR. | GitHub Actions build, validation and tests passed on the imported release. [CI definition](../.github/workflows/ci.yml), [Actions runs](https://github.com/NarendraKadam1801/avirat-platform/actions). |
+| 7. Ship | Package portable Node.js runnable prototype, import historical source snapshots to owner-controlled GitHub, and verify the main branch. | Published verified private repository on 31 December; owner subsequently made the renamed repository public. [Repository](https://github.com/NarendraKadam1801/Avirat-Platform), [verified initial CI run](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52904226222). |
+| 8. Automate | Add repeatable build scripts, schema migration loading, artifact checks, QR verification, API assertions, coverage scenarios and automatic GitHub CI on push/PR. | GitHub Actions build, validation and tests passed on the imported release. [CI definition](../.github/workflows/ci.yml), [Actions runs](https://github.com/NarendraKadam1801/Avirat-Platform/actions). |
 
 ## Model use and reasoning-effort discipline
 
@@ -42,14 +42,14 @@ If the contest form requires a precise historical model ID or reasoning setting,
 - **100 simultaneous distinct births, 25 duplicate birth attempts:** local adapter concurrency and duplicate enforcement exercised.
 - **QR:** bitstream checks confirm exact 16-digit, prior and 128-bit identifier encoding. The card reveals only an identifier, not proof of identity.
 - **Seven schema migrations:** scratch initialization and migration from older institutional catalog.
-- **Remote CI:** [GitHub Actions run 52904226222](https://github.com/NarendraKadam1801/avirat-platform/actions/runs/52904226222) completed with success.
+- **Remote CI:** [GitHub Actions run 52904226222](https://github.com/NarendraKadam1801/Avirat-Platform/actions/runs/52904226222) completed with success.
 
 Limitations: real-device visual/accessibility testing, independent security review, legal and privacy assurance, regional deployment and production-scale tests are not complete. The supplied runtime is a local-only synthetic demonstration with in-memory data.
 
 ## Reproduce
 
 ```bash
-git clone https://github.com/NarendraKadam1801/avirat-platform.git avirat
+git clone https://github.com/NarendraKadam1801/Avirat-Platform.git avirat
 cd avirat
 git log --oneline
 npm run build
@@ -61,3 +61,13 @@ npm run dev
 Open http://127.0.0.1:5173 and select the demo citizen or institution. No real data, credentials, SMS or external API access is necessary. The runnable source archive is the contest release. The hosted private prototype is not needed for judging.
 
 Official contest requirements: https://www.geeksforgeeks.org/build-with-codex-access-code
+
+## Impact and reviewer demonstration iteration (31 December 2026)
+
+**Owner request:** strengthen the first-prize case by improving the live demonstration, measuring paperwork and processing impacts, and increasing evidence of Codex usage. The owner also explicitly approved public repository visibility and renamed it to Avirat-Platform.
+
+**Approach and discipline:** Reused the existing deterministic Worker/SQLite harness rather than introducing additional frameworks. Defined a hypothetical five-visit comparator before calculating impact; verified actual scoped claims via the API. Chose measured local request latency and did not fabricate a real-world time-saving estimate. The local automation browser could not reach the local server, so the user-facing walkthrough is honestly described as a live, reproducible script rather than fabricated footage. The underlying model version or effort level was not surfaced; documented task-specific prompt, decisions, commands and observed outputs instead of claiming an unverified model switch.
+
+**Artifacts:** [Judge walkthrough](judge-demo.md), [impact method](impact-methodology.md), [actual output](demo-impact-results.json), [benchmark source](../scripts/demo-impact.mjs). The new benchmark verifies 100 scoped lookups and the newborn-to-school sequence; tested twice with p50/p95 latency of 1.69/5.54 ms and 1.16/2.91 ms locally. Both passed. The benchmark is now included in GitHub CI. All existing tests and artifact validation also passed on the repeat run. Latency is environment-dependent; the modeled manual-entry reduction is 66.7% and is not field research.
+
+**Reproduction:** npm run build; npm run validate; npm test; npm run demo:impact. The new proof is actual execution output and versioned code, not a generated score or hypothetical successful test.

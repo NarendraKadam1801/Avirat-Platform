@@ -25,7 +25,7 @@ All demonstration information is fictional. Email/SMS delivery, government integ
 Requirements: Node.js 24 or later, npm, Bash and Git. The prototype has no npm package dependencies. Run in a local terminal:
 
 ```bash
-git clone https://github.com/NarendraKadam1801/avirat-platform.git avirat
+git clone https://github.com/NarendraKadam1801/Avirat-Platform.git avirat
 cd avirat
 npm run build
 npm run validate
@@ -56,6 +56,17 @@ D1-compatible SQLite schema and seven migrations
 
 The hosted prototype relies on its hosting platform's authenticated owner boundary. The portable local harness deliberately simulates this boundary and is for demonstration/testing only. The included generic hosting manifest is a template, not a deployment credential.
 
+## Demonstrate and measure impact
+
+Start with the [three-minute judge walkthrough](docs/judge-demo.md). To run the verified lifecycle and impact demonstration without a browser, execute:
+
+```bash
+npm run build
+npm run demo:impact
+```
+
+In a declared simulated identity-and-age workflow across five institutions, manually entered identity values decrease from 15 to 5 (66.7% fewer) and required copies from 5 to 0. The script verifies 100 scoped lookups and measures local request latency; it also creates a synthetic birth, activates and names the citizen, issues school records and rejects duplicate and out-of-domain writes. See [methodology](docs/impact-methodology.md) and [actual results](docs/demo-impact-results.json). These are not measured nationwide savings.
+
 ## Repository
 
 | Path | Purpose |
@@ -71,7 +82,7 @@ The hosted prototype relies on its hosting platform's authenticated owner bounda
 
 - [Official Build with Codex challenge rules](https://www.geeksforgeeks.org/build-with-codex-access-code)
 - [Eight-stage Codex evidence and model-use record](docs/codex-evidence.md)
-- [GitHub Actions validation](https://github.com/NarendraKadam1801/avirat-platform/actions)
+- [GitHub Actions validation](https://github.com/NarendraKadam1801/Avirat-Platform/actions)
 - Runnable release: clone this repository or download its source archive, then follow the local run instructions above. No external service or account is required for the synthetic demo.
 
 ## Tests and evidence
