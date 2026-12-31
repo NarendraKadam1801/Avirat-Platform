@@ -44,3 +44,11 @@
 .brand-mark{background:none!important;border-radius:0!important;box-shadow:none!important}
 [data-theme="dark"] .brand-mark,.sidebar .brand-mark,.footer .brand-mark,.pvc-front .pvc-head img{filter:brightness(1.35) saturate(1.02)}
 .pvc-head img{background:none!important;border-radius:0!important}
+/* One aligned left brand group, one right action group. */
+.header-brand-group{display:flex;align-items:center;gap:14px;min-width:0;flex:none}
+.workspace-topbar{padding-left:24px;padding-right:24px;justify-content:space-between}
+.workspace-topbar .brand{margin:0}
+.workspace-topbar .nav{margin-left:auto;flex-shrink:0}
+.sidebar .side-label:first-child{padding-top:4px}
+@media(max-width:850px){.workspace-topbar{padding:0 4vw}.header-brand-group{gap:9px}}
+@media(max-width:480px){.workspace-topbar{padding:0 12px}.header-brand-group{gap:6px}.workspace-topbar .nav-toggle{padding:7px 8px;font-size:17px}.workspace-topbar .brand{white-space:nowrap}.workspace-topbar .brand-mark{width:30px;height:30px}}
