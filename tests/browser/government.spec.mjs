@@ -25,7 +25,7 @@ test('government planning: distinct appointment, scope-limited aggregate reports
  await expect(page.locator('.planning-table-scroll').first()).toBeVisible();
  await expect(page.locator('.planning-chart')).toBeVisible();
  await expect(page.locator('.planning-chart meter')).toHaveCount(10);
- await expect(page.getByText('School-site equivalents (60 first-entry pupils each)',{exact:true})).toBeVisible();
+ await expect(page.locator('.planning-metrics').first().getByText('School-site equivalents (60 first-entry pupils each)',{exact:true})).toBeVisible();
  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1)).toBe(true);
  await page.screenshot({path:testInfo.outputPath('government-education.png'),fullPage:true});
  await page.getByRole('button',{name:'Switch to dark mode'}).click();
