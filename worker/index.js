@@ -165,11 +165,42 @@ async function seedFullDemo(env,o){
  bulkInsert("records",recordRows,12,8);bulkInsert("record_proofs",proofRows,5,16);
  await env.DB.batch(ops);
 }
+
+// Planning authority is independent of Registry admin and institution record authority.
+// These three profiles are synthetic demo identities, never proof of civil-service employment.
+const GOVERNMENT_PROFILES=Object.freeze({
+ "district-collector":{label:"River District collector",jurisdiction:"river-district",domains:["education","population","health","economy","welfare","assets"]},
+ "state-education":{label:"Aurora state education official",jurisdiction:"aurora",domains:["education"]},
+ "national-planner":{label:"National planning official",jurisdiction:"national",domains:["education","population","health","economy","welfare","assets"]}
+});
+const planningRegion=id=>PLANNING_JURISDICTIONS.find(j=>j.id===id);
+function governmentOfficial(profile){
+ if(typeof profile!=="string"||!Object.hasOwn(GOVERNMENT_PROFILES,profile))return null;
+ const p=GOVERNMENT_PROFILES[profile],root=planningRegion(p.jurisdiction);
+ if(!root)return null;
+ const within=r=>{let id=r.id;for(let steps=0;steps<8&&id;steps++){if(id===root.id)return true;id=planningRegion(id)?.parent;}return false;};
+ return {profile,label:p.label,jurisdiction:root.id,jurisdictionLabel:root.label,domains:[...p.domains],jurisdictions:PLANNING_JURISDICTIONS.filter(within).map(j=>({id:j.id,label:j.label,level:j.level})),purpose:"aggregate-planning",mode:"synthetic demo official"};
+}
+// Current workspace aggregates are separate from fictional regional scenarios. Existing citizen
+// records have no verified jurisdiction key; never infer a region from an address or birth place.
+const OBSERVED_DOMAINS={education:["education"],health:["health"],economy:["employment","revenue","finance"],welfare:["welfare"],assets:["property"]};
+async function observedPlanning(env,owner,official,jurisdiction,domain){
+ const label="Current workspace activity (not regional population data)";
+ if(official.profile!=="national-planner"||jurisdiction!=="national")return {label,metrics:[],notice:"Current registry records do not contain verified planning jurisdiction keys. No live regional counts are available; the regional tables use separate fictional aggregate history."};
+ let row,title;
+ if(domain==="population"){row=await one(env,"SELECT count(*) AS subjects,count(*) AS events FROM citizens WHERE owner=?",owner);title="Registered identity records";}
+ else{const scopes=OBSERVED_DOMAINS[domain];if(!scopes)return {label,metrics:[],notice:"No current workspace activity measure defined for this domain."};row=await one(env,"SELECT count(DISTINCT citizen_id) AS subjects,count(*) AS events FROM records WHERE owner=? AND state='verified' AND domain IN ("+scopes.map(()=>"?").join(",")+")",owner,...scopes);title="Current verified record events";}
+ if(Number(row?.subjects||0)<10)return {label,metrics:[],notice:"Suppressed: fewer than ten distinct contributors. No current total or individual records disclosed."};
+ const bucket=n=>{const low=Math.floor(Number(n)/10)*10;return low+"–"+(low+9);};
+ return {label,metrics:[{label:"Distinct contributors",value:bucket(row.subjects),unit:"people (10-wide band)"},{label:title,value:bucket(row.events),unit:"records (10-wide band)"}],notice:"Computed from current records in this private synthetic workspace only. Fixed bands reduce precision; they are not formal differential privacy. Counts exclude superseded/revoked records for domain events. They do not measure the fictional national/regional population."};
+}
+
 async function newSession(env,o,role,ref){const t=randomHex(32);await run(env,"INSERT INTO sessions VALUES(?,?,?,?,?)",o,await hash(t),role,ref,Date.now()+3600000);return t;}
 async function session(env,o,req){const t=tokenFrom(req);if(!t)return null;const s=await one(env,"SELECT role,ref FROM sessions WHERE owner=? AND token_hash=? AND expires_at>?",o,await hash(t),Date.now());if(!s)return null;
  if(s.role==="organization"){const org=await one(env,"SELECT * FROM organizations WHERE owner=? AND id=? AND status='approved'",o,s.ref);if(!org)return null;return {...s,org};}
  if(s.role==="citizen"){const c=await one(env,"SELECT * FROM citizens WHERE owner=? AND id=?",o,s.ref);if(!c)return null;const a=await one(env,"SELECT must_change FROM accounts WHERE owner=? AND role='citizen' AND ref=?",o,s.ref);return {...s,citizen:c,mustChange:!!a?.must_change};}
- return s;
+ if(s.role==="government"){const official=governmentOfficial(s.ref);return official?{...s,official}:null;}
+ return s.role==="admin"?s:null;
 }
 function requireRole(s,role){if(!s)problem("Please sign in.",401);if(s.role!==role)problem("You do not have permission for this operation.",403);return s;}
 const ageOf=d=>{const n=new Date(),b=new Date(d),a=n.getUTCFullYear()-b.getUTCFullYear();return a-((n.getUTCMonth()<b.getUTCMonth()||(n.getUTCMonth()===b.getUTCMonth()&&n.getUTCDate()<b.getUTCDate()))?1:0)};
@@ -233,7 +264,14 @@ export default {async fetch(req,env){
  if(method==="POST"){ const origin=req.headers.get("origin");if(origin && origin!==url.origin)problem("Request origin denied.",403);if(req.headers.get("sec-fetch-site")==="cross-site")problem("Cross-site request denied.",403); }
  if(method==="GET"&&path==="/api/catalog")return json({types,programs,policyVersion:POLICY_VERSION,mode:"private synthetic demo"});
  if(method==="POST"&&path==="/api/demo"){
- const b=await readBody(req);await seed(env,owner);try{await seedFullDemo(env,owner);}catch(err){console.error("Demo enrichment deferred",err?.name||"Error");}let role=b.role,ref;
+ const b=await readBody(req);
+ if(b.role==="government"){
+   if(Object.keys(b).some(k=>!["role","profile"].includes(k)))problem("Unexpected government demonstration parameters.");
+   const official=governmentOfficial(b.profile);if(!official)problem("Select a valid government demonstration profile.");
+   const t=await newSession(env,owner,"government",official.profile);
+   return json({ok:true,role:"government"},200,{"set-cookie":cookie(t)});
+ }
+ await seed(env,owner);try{await seedFullDemo(env,owner);}catch(err){console.error("Demo enrichment deferred",err?.name||"Error");}let role=b.role,ref;
  if(role==="citizen")ref=STATE_ID;else if(role==="organization"&&Object.hasOwn(types,b.type))ref="ORG-DEMO-"+b.type;else if(role==="admin")ref="DEMO-ADMIN";else problem("Select a demo portal.");
  if(role==="organization")await run(env,"INSERT OR IGNORE INTO organizations VALUES(?,?,?,?,?,?,?,?,?)",owner,ref,types[b.type].label+" · Demo",b.type,b.type+"@example.test","+10000000000","DEMO-"+b.type,"approved",now());
  const t=await newSession(env,owner,role,ref);return json({ok:true,role},200,{"set-cookie":cookie(t)});
@@ -253,8 +291,23 @@ export default {async fetch(req,env){
  if(method==="POST"&&path==="/api/logout"){const t=tokenFrom(req);if(t)await run(env,"DELETE FROM sessions WHERE owner=? AND token_hash=?",owner,await hash(t));return json({ok:true},200,{"set-cookie":"nationos_session=; Path=/; HttpOnly; Secure; SameSite=Strict; Max-Age=0"});}
  if(method==="POST"&&path==="/api/org/register"){const b=await readBody(req);await seed(env,owner);if(!Object.hasOwn(types,b.type))problem("Select an organization type.");const name=validText(b.name,"Organization name"),e=email(b.email),p=phone(b.phone),reg=validText(b.registration,"Registration reference",80),pass=validText(b.password,"Password",128);if(pass.length<12)problem("Use a password of at least 12 characters.");if(await one(env,"SELECT login FROM accounts WHERE owner=? AND login=?",owner,e))problem("This login already exists.",409);if(await one(env,"SELECT id FROM organizations WHERE owner=? AND registration=?",owner,reg))problem("This registration reference already exists.",409);const id=await allocateId(env,"ORG"),salt=randomHex(16),d=now();try{await env.DB.batch([q(env,"INSERT INTO organizations VALUES(?,?,?,?,?,?,?,?,?)",owner,id,name,b.type,e,p,reg,"pending",d),q(env,"INSERT INTO accounts VALUES(?,?,?,?,?,?,?,?)",owner,e,"organization",id,salt,await pwHash(pass,salt),0,d),audit(env,owner,null,id,"Organization registered",b.type)]);}catch(err){if(await one(env,"SELECT id FROM organizations WHERE owner=? AND registration=?",owner,reg)||await one(env,"SELECT login FROM accounts WHERE owner=? AND login=?",owner,e))problem("This institution or login is already registered.",409);throw err;}return json({ok:true,id,status:"pending"},201);}
  const s=await session(env,owner,req);
- if(method==="GET"&&path==="/api/me"){if(!s)return json({session:null});if(s.role==="citizen"){const c=s.citizen,initial=await one(env,"SELECT first_name,surname FROM initial_names WHERE owner=? AND citizen_id=?",owner,s.ref),birth=await one(env,"SELECT payload FROM records WHERE owner=? AND citizen_id=? AND category='Birth registration' ORDER BY created_at DESC LIMIT 1",owner,s.ref),bp=birth?JSON.parse(birth.payload):{},parts=initial?[initial.first_name,bp.motherName,bp.fatherName,initial.surname].filter(Boolean):[c.name].filter(Boolean);return json({role:s.role,person:{...citizenSummary(c),cardName:c.id===STATE_ID?"Aarav Anika Rohan Mehta":parts.join(" ")||"Name pending",motherName:bp.motherName??null,fatherName:bp.fatherName??null,photoStatus:c.id===STATE_ID?"Synthetic portrait":"Not issued"},guardian:c.guardian,guardianEmail:c.guardian_email,guardianPhone:c.guardian_phone,mustChange:s.mustChange});}if(s.role==="organization")return json({role:s.role,org:{id:publicOrgId(s.org.id),name:s.org.name,type:s.org.type,status:s.org.status}});return json({role:"admin",name:"Registry authority"});}
+ if(method==="GET"&&path==="/api/me"){if(!s)return json({session:null});if(s.role==="government")return json({role:"government",official:s.official});if(s.role==="citizen"){const c=s.citizen,initial=await one(env,"SELECT first_name,surname FROM initial_names WHERE owner=? AND citizen_id=?",owner,s.ref),birth=await one(env,"SELECT payload FROM records WHERE owner=? AND citizen_id=? AND category='Birth registration' ORDER BY created_at DESC LIMIT 1",owner,s.ref),bp=birth?JSON.parse(birth.payload):{},parts=initial?[initial.first_name,bp.motherName,bp.fatherName,initial.surname].filter(Boolean):[c.name].filter(Boolean);return json({role:s.role,person:{...citizenSummary(c),cardName:c.id===STATE_ID?"Aarav Anika Rohan Mehta":parts.join(" ")||"Name pending",motherName:bp.motherName??null,fatherName:bp.fatherName??null,photoStatus:c.id===STATE_ID?"Synthetic portrait":"Not issued"},guardian:c.guardian,guardianEmail:c.guardian_email,guardianPhone:c.guardian_phone,mustChange:s.mustChange});}if(s.role==="organization")return json({role:s.role,org:{id:publicOrgId(s.org.id),name:s.org.name,type:s.org.type,status:s.org.status}});return json({role:"admin",name:"Registry authority"});}
  if(s?.mustChange&&path!=="/api/citizen/password")problem("Change the temporary password before continuing.",403);
+ if(method==="POST"&&path==="/api/government/plan"){
+   requireRole(s,"government");
+   const b=await readBody(req),official=s.official;
+   if(Object.keys(b).some(k=>!["domain","jurisdiction","year","purpose"].includes(k)))problem("Only fixed aggregate planning parameters are permitted.");
+   if(b.purpose!==undefined&&b.purpose!=="aggregate-planning")problem("Purpose is not permitted for this official.",403);
+   if(typeof b.domain!=="string"||!official.domains.includes(b.domain))problem("Planning domain is not authorized.",403);
+   const jurisdiction=b.jurisdiction===undefined?official.jurisdiction:b.jurisdiction;
+   if(typeof jurisdiction!=="string"||!official.jurisdictions.some(j=>j.id===jurisdiction))problem("Planning jurisdiction is not authorized.",403);
+   let report;try{report=planningReport({jurisdiction,domain:b.domain,year:b.year===undefined?2027:b.year});}catch(err){if(err instanceof RangeError)problem("Invalid planning year or scope.");throw err;}
+   const observed=await observedPlanning(env,owner,official,jurisdiction,b.domain);
+   // A planning audit contains scope labels only; no citizen, household or private payload.
+   await run(env,"INSERT INTO audit VALUES(?,?,?,?,?,?,?)",owner,uid(),null,"GOV-DEMO-"+official.profile,"Aggregate planning view: "+jurisdiction,b.domain,now());
+   return json({...report,scope:official,observed});
+ }
+
  if(method==="POST"&&path==="/api/citizen/name"){
  requireRole(s,"citizen");if(s.mustChange)problem("Set your new password first.",403);
  if(s.citizen.name)problem("Initial naming is already complete. Request a lawful correction for subsequent changes.",409);

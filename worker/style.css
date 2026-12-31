@@ -70,3 +70,25 @@
 /* Explicitly restore foreground tokens on the theme and the dashboard heading. */
 :root[data-theme="dark"]{color:var(--ink);background:var(--paper)}
 [data-theme="dark"] .dash-main,[data-theme="dark"] .dash-title h1{color:var(--ink)}
+
+/* Read-only government planning workspace. Aggregate metrics are never identity records. */
+.planning-context{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.planning-context>div,.planning-metric{min-width:0;overflow-wrap:anywhere;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--white)}
+.planning-context span,.planning-metric span{display:block;color:var(--muted);font-size:13px;font-weight:700}
+.planning-context strong{display:block;margin-top:5px;color:var(--ink)}
+.planning-disclaimer p{margin:5px 0 0}.planning-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;align-items:end}.planning-controls .field{margin:0;min-width:0}.planning-controls select{width:100%;min-width:0}
+.planning-report-meta{display:flex;flex-wrap:wrap;gap:8px 20px;color:var(--muted);font-size:13px;padding:0 0 15px}
+.planning-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:18px}.planning-metric{padding:18px;background:var(--paper)}
+.planning-metric strong{display:block;font-size:clamp(19px,2.8vw,32px);line-height:1.2;letter-spacing:-.03em;margin:9px 0 4px;color:var(--ink);font-variant-numeric:tabular-nums}
+.planning-metric small{display:block;color:var(--muted)}
+.planning-insight{margin:15px 0;padding:16px 18px;border-left:4px solid var(--brand);background:var(--paper);border-radius:0 10px 10px 0}
+.planning-insight h3,.planning-method h3,.planning-table h3{margin:0 0 8px;font-size:16px;color:var(--ink)}.planning-insight p{margin:0}
+.planning-table{margin-top:20px;min-width:0;max-width:100%}.planning-table-scroll{width:100%;max-width:100%;overflow:auto;overscroll-behavior-inline:contain;border:1px solid var(--line);border-radius:10px}
+.planning-table-scroll .academic-table{margin:0;min-width:480px;border:0}.planning-table-scroll th,.planning-table-scroll td{white-space:normal;overflow-wrap:anywhere}
+.planning-method{padding-top:18px;margin-top:20px;border-top:1px solid var(--line)}.planning-method p,.planning-method ul{margin-bottom:10px}
+.sr-only-planning{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+@media(max-width:760px){.topbar:not(.workspace-topbar){height:auto;min-height:70px;flex-wrap:wrap;padding:12px 4vw;gap:10px}.topbar:not(.workspace-topbar) .nav{width:100%;flex-wrap:wrap;justify-content:flex-start}.planning-context{grid-template-columns:1fr}.planning-controls{grid-template-columns:1fr 1fr}.planning-controls .button{grid-column:1/-1}.planning-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:390px){.planning-controls,.planning-metrics{grid-template-columns:1fr}.planning-metric{padding:12px}}
+
+.planning-chart{margin:18px 0;border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}.planning-chart figcaption{color:var(--ink);margin-bottom:12px}.planning-chart-row{display:grid;grid-template-columns:3.7rem minmax(0,1fr) minmax(4.7rem,auto);gap:9px;align-items:center;min-height:26px;font-variant-numeric:tabular-nums}.planning-chart-row strong{text-align:right;font-size:13px}.planning-chart meter{width:100%;height:12px;accent-color:var(--brand)}.planning-chart meter::-webkit-meter-optimum-value{background:var(--brand)}.planning-chart meter::-webkit-meter-bar{border:none;background:var(--paper);border-radius:6px}.planning-chart p{margin-bottom:0}
+@media(max-width:390px){.planning-chart{padding:10px}.planning-chart-row{grid-template-columns:3rem minmax(0,1fr) minmax(4rem,auto);gap:6px;font-size:12px}}

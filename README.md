@@ -66,6 +66,14 @@ The dev command builds and starts the synthetic, loopback-only application. Open
 3. Open **Citizen lookup**, enter the fictional ID `1000000000000008`, choose **Admission prerequisite check** and target **Bachelor's**. Inspect the scoped information.
 4. Explore birth registration and institutional record workflows with invented values. See the complete [three-minute judge walkthrough](docs/judge-demo.md).
 
+## Government planning (synthetic demonstration)
+
+Open **Government planning portal** and choose a fictional district collector, state education official or national planner. The separate owner-bound government session permits only approved aggregate domains and jurisdictions. Ten years of fictional district history support 2027–2031 enrollment/capacity (school-site equivalents, classrooms and teachers), population, health service-volume review, economy, welfare and asset-registration scenarios. Charts, numeric tables, assumptions, small-cell suppression and holdout uncertainty are displayed. No automatic diagnoses, emergency activation, taxes, benefits or individual decisions occur.
+
+A separately labeled current-workspace count is available only to the national planning scope, with small counts suppressed and larger counts given in ten-wide bands. There is no verified regional mapping of existing registry records, and those records are not used in the synthetic forecast. Existing citizen fixtures are preserved.
+
+[Government planning design, sample coverage and tests](docs/government-planning.md) · [Current automated runs](https://github.com/NarendraKadam1801/Avirat-Platform/actions)
+
 ## Demonstrable impact
 
 | Measure | Hypothetical paper-assisted baseline | Tested Avirat lookup |

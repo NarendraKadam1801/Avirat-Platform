@@ -6,7 +6,7 @@
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-artifact.mjs",
     "dev": "node scripts/dev.mjs",
-    "test": "node scripts/test.mjs && node scripts/test-qr.mjs && node scripts/test-assurance.mjs && node scripts/test-ui.mjs",
+    "test": "node scripts/test.mjs && node scripts/test-qr.mjs && node scripts/test-assurance.mjs && node scripts/test-ui.mjs && node scripts/test-planning-model.mjs && node scripts/test-government.mjs",
     "demo:impact": "node scripts/demo-impact.mjs"
   }
 }
