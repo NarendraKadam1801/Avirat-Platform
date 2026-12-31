@@ -1,12 +1,12 @@
 import { createServer } from "node:http";
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 const build = spawnSync("bash",["scripts/build.sh"],{stdio:"inherit"});
 if(build.status!==0) process.exit(build.status??1);
 const {default:worker}=await import("../dist/server/index.js");
 const db=new DatabaseSync(":memory:");
-db.exec(readFileSync("drizzle/0000_initial.sql","utf8"));
+for(const file of readdirSync("drizzle").filter(x=>x.endsWith(".sql")).sort())db.exec(readFileSync("drizzle/"+file,"utf8"));
 class Stmt{constructor(sql,args=[]){this.sql=sql;this.args=args}bind(...args){return new Stmt(this.sql,args)}async first(){return db.prepare(this.sql).get(...this.args)??null}async all(){return{results:db.prepare(this.sql).all(...this.args)}}async run(){return db.prepare(this.sql).run(...this.args)}}
 const env={DB:{prepare:s=>new Stmt(s),batch:async stm=>{db.exec("BEGIN");try{const r=[];for(const s of stm)r.push(await s.run());db.exec("COMMIT");return r}catch(e){db.exec("ROLLBACK");throw e}}}};
 const arg=key=>{const i=process.argv.indexOf(key);return i>=0?process.argv[i+1]:undefined};

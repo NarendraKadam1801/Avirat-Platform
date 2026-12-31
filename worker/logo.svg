@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Civeloop">
+ <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#167f74"/><stop offset="1" stop-color="#103a37"/></linearGradient></defs>
+ <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#g)"/>
+ <path d="M49 18a22 22 0 1 0 0 28" fill="none" stroke="#c9efaa" stroke-width="5.5" stroke-linecap="round"/>
+ <path d="M45 19a15 15 0 0 1 0 26M45 19l7-1M45 45l7 1" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="32" cy="26" r="5.2" fill="#fff"/>
+ <path d="M23.5 39c.6-6.4 4.4-9.3 8.5-9.3s7.9 2.9 8.5 9.3" fill="none" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/>
+ <circle cx="52" cy="18" r="2.2" fill="#c9efaa"/><circle cx="52" cy="46" r="2.2" fill="#c9efaa"/>
+</svg>

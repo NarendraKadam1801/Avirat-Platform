@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 390" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Civeloop citizen lifecycle</title><desc id="desc">A secure identity at the center of connected life events, healthcare, learning, income and ownership, each issued by a separate institution.</desc>
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#edf8f3"/><stop offset="1" stop-color="#e3eee9"/></linearGradient>
+ <linearGradient id="core" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#167f74"/><stop offset="1" stop-color="#103a37"/></linearGradient>
+ <filter id="shadow" x="-25%" y="-25%" width="150%" height="150%"><feDropShadow dx="0" dy="7" stdDeviation="9" flood-color="#193b36" flood-opacity=".12"/></filter>
+ <style>
+ .pulse{stroke-dasharray:7 7;animation:flow 6s linear infinite}@keyframes flow{to{stroke-dashoffset:-84}}
+ .node{font:700 15px system-ui,sans-serif;fill:#294b47}.small{font:12px system-ui,sans-serif;fill:#577673}.icon{fill:none;stroke:#16756b;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+ @media(prefers-reduced-motion:reduce){.pulse{animation:none}}
+ </style>
+</defs>
+<rect x="0" y="0" width="680" height="390" rx="28" fill="url(#bg)"/>
+<circle cx="340" cy="195" r="142" fill="none" stroke="#bed5cc" stroke-width="1.4"/>
+<circle cx="340" cy="195" r="112" fill="none" stroke="#cadfd5" stroke-width="1.5" stroke-dasharray="3 6"/>
+<g stroke="#67a79b" stroke-width="2" fill="none"><path class="pulse" d="M340 195 L129 81 M340 195 L340 76 M340 195 L551 81 M340 195 L129 309 M340 195 L340 314 M340 195 L551 309"/></g>
+<g filter="url(#shadow)">
+ <rect x="273" y="134" width="134" height="122" rx="24" fill="url(#core)"/>
+ <circle cx="340" cy="177" r="18" fill="none" stroke="#c9efaa" stroke-width="3.5" stroke-dasharray="91 21" stroke-linecap="round"/>
+ <circle cx="340" cy="173" r="4.5" fill="#fff"/><path d="M333 185q7-10 14 0" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/>
+ <text x="340" y="218" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" fill="white" font-weight="750">One identity</text>
+ <text x="340" y="237" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#c9efaa">Scope-limited access</text>
+</g>
+<g filter="url(#shadow)">
+ <rect x="37" y="40" width="184" height="79" rx="15" fill="white"/><rect x="248" y="35" width="184" height="79" rx="15" fill="white"/><rect x="459" y="40" width="184" height="79" rx="15" fill="white"/>
+ <rect x="37" y="270" width="184" height="79" rx="15" fill="white"/><rect x="248" y="275" width="184" height="79" rx="15" fill="white"/><rect x="459" y="270" width="184" height="79" rx="15" fill="white"/>
+</g>
+<g transform="translate(52 61)"><circle cx="16" cy="16" r="16" fill="#e4f4ed"/><path class="icon" d="M16 7v18M7 16h18"/><text class="node" x="43" y="14">Birth</text><text class="small" x="43" y="31">Civil registration</text></g>
+<g transform="translate(263 56)"><circle cx="16" cy="16" r="16" fill="#e4f4ed"/><path class="icon" d="M6 13l10-5 10 5-10 5z M9 17v5q7 5 14 0v-5"/><text class="node" x="43" y="14">Education</text><text class="small" x="43" y="31">Learning records</text></g>
+<g transform="translate(474 61)"><circle cx="16" cy="16" r="16" fill="#e4f4ed"/><path class="icon" d="M6 15h6l3-7 4 14 3-7h4"/><text class="node" x="43" y="14">Healthcare</text><text class="small" x="43" y="31">Restricted care data</text></g>
+<g transform="translate(52 291)"><circle cx="16" cy="16" r="16" fill="#e4f4ed"/><path class="icon" d="M7 12h18v13H7z M12 12V8h8v4 M7 17h18"/><text class="node" x="43" y="14">Employment</text><text class="small" x="43" y="31">Work &amp; income</text></g>
+<g transform="translate(263 296)"><circle cx="16" cy="16" r="16" fill="#e4f4ed"/><path class="icon" d="M6 15l10-8 10 8 M9 14v11h14V14 M14 25v-6h5v6"/><text class="node" x="43" y="14">Ownership</text><text class="small" x="43" y="31">Registered assets</text></g>
+<g transform="translate(474 291)"><circle cx="16" cy="16" r="16" fill="#e4f4ed"/><path class="icon" d="M8 11h16v12H8z M11 8h10 M12 16h8 M12 20h5"/><text class="node" x="43" y="14">Life services</text><text class="small" x="43" y="31">Entitlements &amp; care</text></g>
+<g fill="#4c9988"><circle cx="340" cy="114" r="4"/><circle cx="340" cy="275" r="4"/><circle cx="221" cy="91" r="4"/><circle cx="459" cy="91" r="4"/><circle cx="221" cy="302" r="4"/><circle cx="459" cy="302" r="4"/></g>
+</svg>
