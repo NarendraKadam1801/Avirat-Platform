@@ -1,9 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Eonarel brand mark">
- <defs><linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#193d39"/><stop offset="1" stop-color="#0a2928"/></linearGradient></defs>
- <rect x="1" y="1" width="62" height="62" rx="17" fill="url(#ground)" stroke="#6a9d8a" stroke-width="1"/>
- <path d="M45 16H29a16 16 0 0 0 0 32h16" fill="none" stroke="#e7f2df" stroke-width="4.8" stroke-linecap="round"/>
- <path d="M16 32h27" fill="none" stroke="#91d7b1" stroke-width="4.8" stroke-linecap="round"/>
- <circle cx="45" cy="16" r="3.35" fill="#e7f2df"/>
- <circle cx="45" cy="32" r="3.35" fill="#91d7b1"/>
- <circle cx="45" cy="48" r="3.35" fill="#e7f2df"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Avirat">
+ <defs><linearGradient id="ground" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#214941"/><stop offset="1" stop-color="#0b2c2b"/></linearGradient><linearGradient id="thread" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#9ce0b8"/><stop offset="1" stop-color="#edf7e6"/></linearGradient></defs>
+ <rect x="1" y="1" width="62" height="62" rx="16" fill="url(#ground)" stroke="#7caa96" stroke-width="1"/>
+ <!-- An uninterrupted, ascending and descending stroke; its open ends leave room for the next chapter. -->
+ <path d="M13 47 27 18q5-10 10 0l14 29" stroke="url(#thread)" stroke-width="5.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+ <path d="M20 36h24" stroke="#91dcb0" stroke-width="4.2" stroke-linecap="round"/>
+ <circle cx="13" cy="47" r="2.6" fill="#edf7e6"/><circle cx="32" cy="14" r="2.9" fill="#edf7e6"/><circle cx="51" cy="47" r="2.6" fill="#edf7e6"/>
 </svg>
