@@ -25,7 +25,7 @@ All demonstration information is fictional. Email/SMS delivery, government integ
 Requirements: Node.js 24 or later, npm, Bash and Git. The prototype has no npm package dependencies. Run in a local terminal:
 
 ```bash
-git clone <repository-url> avirat
+git clone https://github.com/NarendraKadam1801/avirat-platform.git avirat
 cd avirat
 npm run build
 npm run validate
@@ -66,6 +66,13 @@ The hosted prototype relies on its hosting platform's authenticated owner bounda
 | docs/ | Lifecycle design, reliability, assurance and Codex evidence |
 | .github/workflows/ci.yml | Automated build, validation and regression checks |
 | AGENTS.md | Repository-specific guidance for coding agents |
+
+## Hackathon submission
+
+- [Official Build with Codex challenge rules](https://www.geeksforgeeks.org/build-with-codex-access-code)
+- [Eight-stage Codex evidence and model-use record](docs/codex-evidence.md)
+- [GitHub Actions validation](https://github.com/NarendraKadam1801/avirat-platform/actions)
+- Runnable release: clone this repository or download its source archive, then follow the local run instructions above. No external service or account is required for the synthetic demo.
 
 ## Tests and evidence
 
