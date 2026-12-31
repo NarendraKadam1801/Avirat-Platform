@@ -62,3 +62,8 @@
 
 .pvc-number{font-size:clamp(12px,1.4vw,17px);font-variant-numeric:tabular-nums;letter-spacing:.02em;white-space:normal}
 @media(max-width:480px){.pvc-number{font-size:clamp(10px,3.1vw,14px)}}
+
+/* Keyboard navigation and reduced-motion accessibility. */
+:where(button,a,input,select,textarea,summary):focus-visible{outline:3px solid #136c63;outline-offset:3px}
+[data-theme="dark"] :where(button,a,input,select,textarea,summary):focus-visible{outline-color:#c7f0ab}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:0.01ms!important;transition-duration:0.01ms!important;scroll-behavior:auto!important}}

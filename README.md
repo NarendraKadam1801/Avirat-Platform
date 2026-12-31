@@ -22,7 +22,7 @@ All demonstration information is fictional. Email/SMS delivery, government integ
 
 ## Run locally (judge-friendly)
 
-Requirements: Node.js 24 or later, npm, Bash and Git. The prototype has no npm package dependencies. Run in a local terminal:
+Requirements: Node.js 24 or later, npm, Bash and Git. The prototype has no runtime npm package dependencies. Optional browser QA uses pinned Playwright in CI. Run in a local terminal:
 
 ```bash
 git clone https://github.com/NarendraKadam1801/Avirat-Platform.git avirat
@@ -66,6 +66,10 @@ npm run demo:impact
 ```
 
 In a declared simulated identity-and-age workflow across five institutions, manually entered identity values decrease from 15 to 5 (66.7% fewer) and required copies from 5 to 0. The script verifies 100 scoped lookups and measures local request latency; it also creates a synthetic birth, activates and names the citizen, issues school records and rejects duplicate and out-of-domain writes. See [methodology](docs/impact-methodology.md) and [actual results](docs/demo-impact-results.json). These are not measured nationwide savings.
+
+## Browser and local security verification
+
+The [real browser workflow](.github/workflows/browser.yml) runs the public landing page, citizen portal, all-sector navigation, grade selector, identity QR, keyboard focus, dark mode and purpose-limited organization lookup on desktop and mobile Chromium. It records test videos, screenshots and the report as GitHub Actions artifacts; see [Actions](https://github.com/NarendraKadam1801/Avirat-Platform/actions) for observed outcomes. The [local HTTP harness test](scripts/test-local-http.mjs) enforces loopback-only binding, denies untrusted Host and Origin, ignores forwarding headers, and rejects oversized bodies. These checks do not constitute independent security certification.
 
 ## Repository
 

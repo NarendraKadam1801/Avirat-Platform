@@ -16,3 +16,4 @@ jobs:
       - run: npm run validate
       - run: npm test
       - run: npm run demo:impact
+      - run: node scripts/test-local-http.mjs

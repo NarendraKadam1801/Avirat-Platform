@@ -71,3 +71,17 @@ Official contest requirements: https://www.geeksforgeeks.org/build-with-codex-ac
 **Artifacts:** [Judge walkthrough](judge-demo.md), [impact method](impact-methodology.md), [actual output](demo-impact-results.json), [benchmark source](../scripts/demo-impact.mjs). The new benchmark verifies 100 scoped lookups and the newborn-to-school sequence; tested twice with p50/p95 latency of 1.69/5.54 ms and 1.16/2.91 ms locally. Both passed. The benchmark is now included in GitHub CI. All existing tests and artifact validation also passed on the repeat run. Latency is environment-dependent; the modeled manual-entry reduction is 66.7% and is not field research.
 
 **Reproduction:** npm run build; npm run validate; npm test; npm run demo:impact. The new proof is actual execution output and versioned code, not a generated score or hypothetical successful test.
+
+## Independent browser and local boundary iteration (31 December 2026)
+
+**Prompt and objective:** owner requested freedom to improve the project against the first-prize rubric. Focus on actual browser proof, safer synthetic demonstration, accessible navigation, and verified results rather than more speculative features.
+
+**Confirmed defect and correction:** inspection of the local preview server revealed its request URL was constructed from the incoming Origin / forwarding header. That creates an incorrect trust boundary and risks accepting a cross-origin POST in a synthetic server. The preview now binds only to loopback, validates Host and the request target, ignores forwarding headers, denies mismatched Origin and caps buffered request bodies at 18,000 bytes. Nothing was changed to expose the local synthetic server publicly.
+
+**Observed results:** all eight real HTTP checks passed (valid request, untrusted Host, origin mismatch, spoofed forwarding headers, legitimate demo login, fixed-length and chunked over-limit bodies, forbidden public-interface bind). Existing 1,018 API requests, QR checks, 36 render-model checks and the reproducible impact benchmark passed after the changes. Source: [HTTP harness tests](../scripts/test-local-http.mjs).
+
+**Accessibility:** preserved keyboard focus over re-renders, added a named workspace navigation landmark and aria-current, error announcements, stronger keyboard focus contrast and global reduced-motion preference. No claim of complete accessibility compliance.
+
+**Browser proof:** separate [desktop/mobile Chromium test](../tests/browser/judge.spec.mjs) and [CI workflow](../.github/workflows/browser.yml) added to capture actual rendered synthetic screens and recorded browser video. The tests verify selected fields and permission behavior. Refer to the actual CI run status; test source alone is not evidence of a passing run.
+
+**Model and effort evidence:** Codex CLI 0.172.0-alpha.2 was available and reported signed-in status. Two explicit read-only ephemeral reviews were attempted: high reasoning effort for a security review, low reasoning effort for a narrow editorial review. Both stopped at initialization with `Read-only file system (os error 30)` before a model response; an approved retry of the high review encountered the same initialization error. No underlying model selection or actual completed inference was observed for these attempts. The resulting fixes and tests were performed through the working Codex-assisted workflow above. This is a documented failed tool attempt, not a fabricated model-switch result. Exact historical model IDs remain unavailable.
