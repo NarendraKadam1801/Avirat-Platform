@@ -1,3 +1,6 @@
+// Active policy is the fixed fictional Avirat deployment; comparison profiles cannot alter authority.
+const ACTIVE_COUNTRY=countryConfiguration('avirat');
+const countrySummary=()=>({id:ACTIVE_COUNTRY.id,label:ACTIVE_COUNTRY.label,version:ACTIVE_COUNTRY.version,locale:ACTIVE_COUNTRY.locale,currency:ACTIVE_COUNTRY.currency,illustrative:true});
 const types = {
  civil:{label:"Civil registration",icon:"◉",category:"Civil status update",fields:[["event","Event","select",["Marriage","Address correction","Legal name update","Guardianship","Death registration"]],["reference","Official reference","text"],["details","Verified summary","text"]]},
  hospital:{label:"Hospital / birth registrar",icon:"✚",category:"Birth attestation",fields:[["reference","Attestation reference","text"],["status","Verification status","select",["Verified","Pending registrar review"]],["facility","Facility","text"]]},
@@ -37,13 +40,13 @@ Object.assign(types,{
  emergency:{label:"Emergency and disaster assistance",icon:"✦",category:"Emergency assistance record",fields:[["case_ref","Assistance case reference","text"],["service","Service type","select",["Emergency response","Disaster relief","Temporary shelter","Rehabilitation"]],["status","Case status","select",["Pending","Provided","Closed","Review"]],optional("effective_date","Assistance date","date"),optional("agency_ref","Agency reference"),optional("followup","Follow-up date","date")]}
 });
 const programs={
- voter:{label:"Voter enrolment review",domain:"elections",minimumAge:18,description:"Illustrative adult eligibility screening; final citizenship, residency and electoral law review required."},
- driving:{label:"Driving licence eligibility",domain:"transport",minimumAge:18,description:"Illustrative age screening; driving test and local licensing criteria remain mandatory."},
+ voter:{label:"Voter enrolment review",domain:"elections",minimumAge:ACTIVE_COUNTRY.thresholds.voterAge,description:"Illustrative adult eligibility screening; final citizenship, residency and electoral law review required."},
+ driving:{label:"Driving licence eligibility",domain:"transport",minimumAge:ACTIVE_COUNTRY.thresholds.drivingAge,description:"Illustrative age screening; driving test and local licensing criteria remain mandatory."},
  education:{label:"Qualification verification request",domain:"education",minimumAge:null,description:"Request institution review of an existing record; no automatic qualification is awarded."},
  welfare:{label:"Social assistance assessment",domain:"welfare",minimumAge:null,description:"Request a lawful scheme-specific human assessment; income and household eligibility are not inferred."},
  pension:{label:"Pension entitlement assessment",domain:"pension",minimumAge:null,description:"Contributory history, scheme rules and eligibility are determined by the pension authority."}
 };
-const POLICY_VERSION="demo-2026.2";
+const POLICY_VERSION=ACTIVE_COUNTRY.version;
 const STATE_ID="NID-DEMO-2048";
 const now=()=>new Date().toISOString();
 const uid=()=>crypto.randomUUID();
@@ -178,8 +181,8 @@ function governmentOfficial(profile){
  if(typeof profile!=="string"||!Object.hasOwn(GOVERNMENT_PROFILES,profile))return null;
  const p=GOVERNMENT_PROFILES[profile],root=planningRegion(p.jurisdiction);
  if(!root)return null;
- const within=r=>{let id=r.id;for(let steps=0;steps<8&&id;steps++){if(id===root.id)return true;id=planningRegion(id)?.parent;}return false;};
- return {profile,label:p.label,jurisdiction:root.id,jurisdictionLabel:root.label,domains:[...p.domains],jurisdictions:PLANNING_JURISDICTIONS.filter(within).map(j=>({id:j.id,label:j.label,level:j.level})),purpose:"aggregate-planning",mode:"synthetic demo official"};
+ const within=r=>countryJurisdictionContains(ACTIVE_COUNTRY.id,root.id,r.id);
+ return {profile,label:p.label,jurisdiction:root.id,jurisdictionLabel:root.label,domains:[...p.domains],jurisdictions:PLANNING_JURISDICTIONS.filter(within).map(j=>({id:j.id,label:j.label,level:j.level})),purpose:"aggregate-planning",country:countrySummary(),mode:"synthetic demo official"};
 }
 // Current workspace aggregates are separate from fictional regional scenarios. Existing citizen
 // records have no verified jurisdiction key; never infer a region from an address or birth place.
@@ -262,7 +265,7 @@ export default {async fetch(req,env){
  if(method==="GET"&&path==="/assets/site.js")return file(JS,"application/javascript");
  if(!path.startsWith("/api/"))return json({error:"Not found"},404);
  if(method==="POST"){ const origin=req.headers.get("origin");if(origin && origin!==url.origin)problem("Request origin denied.",403);if(req.headers.get("sec-fetch-site")==="cross-site")problem("Cross-site request denied.",403); }
- if(method==="GET"&&path==="/api/catalog")return json({types,programs,policyVersion:POLICY_VERSION,mode:"private synthetic demo"});
+ if(method==="GET"&&path==="/api/catalog")return json({types,programs,policyVersion:POLICY_VERSION,mode:"private synthetic demo",country:countrySummary()});
  if(method==="POST"&&path==="/api/demo"){
  const b=await readBody(req);
  if(b.role==="government"){
@@ -293,19 +296,44 @@ export default {async fetch(req,env){
  const s=await session(env,owner,req);
  if(method==="GET"&&path==="/api/me"){if(!s)return json({session:null});if(s.role==="government")return json({role:"government",official:s.official});if(s.role==="citizen"){const c=s.citizen,initial=await one(env,"SELECT first_name,surname FROM initial_names WHERE owner=? AND citizen_id=?",owner,s.ref),birth=await one(env,"SELECT payload FROM records WHERE owner=? AND citizen_id=? AND category='Birth registration' ORDER BY created_at DESC LIMIT 1",owner,s.ref),bp=birth?JSON.parse(birth.payload):{},parts=initial?[initial.first_name,bp.motherName,bp.fatherName,initial.surname].filter(Boolean):[c.name].filter(Boolean);return json({role:s.role,person:{...citizenSummary(c),cardName:c.id===STATE_ID?"Aarav Anika Rohan Mehta":parts.join(" ")||"Name pending",motherName:bp.motherName??null,fatherName:bp.fatherName??null,photoStatus:c.id===STATE_ID?"Synthetic portrait":"Not issued"},guardian:c.guardian,guardianEmail:c.guardian_email,guardianPhone:c.guardian_phone,mustChange:s.mustChange});}if(s.role==="organization")return json({role:s.role,org:{id:publicOrgId(s.org.id),name:s.org.name,type:s.org.type,status:s.org.status}});return json({role:"admin",name:"Registry authority"});}
  if(s?.mustChange&&path!=="/api/citizen/password")problem("Change the temporary password before continuing.",403);
- if(method==="POST"&&path==="/api/government/plan"){
+ if(method==="POST"&&(path==="/api/government/plan"||path==="/api/government/simulate")){
    requireRole(s,"government");
-   const b=await readBody(req),official=s.official;
-   if(Object.keys(b).some(k=>!["domain","jurisdiction","year","purpose"].includes(k)))problem("Only fixed aggregate planning parameters are permitted.");
+   const b=await readBody(req),official=s.official,simulator=path.endsWith("/simulate");
+   const permittedKeys=["domain","jurisdiction","year","purpose",...(simulator?["assumptions"]:[])];
+   if(Object.keys(b).some(k=>!permittedKeys.includes(k)))problem("Only fixed aggregate planning parameters are permitted.");
    if(b.purpose!==undefined&&b.purpose!=="aggregate-planning")problem("Purpose is not permitted for this official.",403);
    if(typeof b.domain!=="string"||!official.domains.includes(b.domain))problem("Planning domain is not authorized.",403);
+   if(simulator&&b.domain!=="education")problem("The capacity simulator is available only for authorized education planning.",403);
    const jurisdiction=b.jurisdiction===undefined?official.jurisdiction:b.jurisdiction;
    if(typeof jurisdiction!=="string"||!official.jurisdictions.some(j=>j.id===jurisdiction))problem("Planning jurisdiction is not authorized.",403);
-   let report;try{report=planningReport({jurisdiction,domain:b.domain,year:b.year===undefined?2027:b.year});}catch(err){if(err instanceof RangeError)problem("Invalid planning year or scope.");throw err;}
-   const observed=await observedPlanning(env,owner,official,jurisdiction,b.domain);
-   // A planning audit contains scope labels only; no citizen, household or private payload.
+   let report;try{
+     report=planningReport({jurisdiction,domain:b.domain,year:b.year===undefined?2027:b.year});
+   }catch(err){if(err instanceof RangeError)problem("Invalid planning year or scope.");throw err;}
+   if(simulator){
+     let result;try{result=simulateEducation(report,b.assumptions,ACTIVE_COUNTRY.currency.code);}catch(err){if(err instanceof RangeError)problem("Invalid simulation assumptions.");throw err;}
+     await run(env,"INSERT INTO audit VALUES(?,?,?,?,?,?,?)",owner,uid(),null,"GOV-DEMO-"+official.profile,"Illustrative education capacity scenario: "+jurisdiction,"education",now());
+     return json({...result,scope:official,context:{jurisdiction,year:report.year,country:countrySummary()}});
+   }
+   const observed=await observedPlanning(env,owner,official,jurisdiction,b.domain),brief=intelligenceBrief(report);
    await run(env,"INSERT INTO audit VALUES(?,?,?,?,?,?,?)",owner,uid(),null,"GOV-DEMO-"+official.profile,"Aggregate planning view: "+jurisdiction,b.domain,now());
-   return json({...report,scope:official,observed});
+   return json({...report,scope:official,observed,brief,country:countrySummary()});
+ }
+ if(method==="GET"&&path==="/api/government/quality"){
+   requireRole(s,"government");if(url.searchParams.size)problem("No custom quality filters are permitted.");
+   const report=await trustQualityReport(env,owner,{profile:s.official.profile,jurisdiction:s.official.jurisdiction});
+   await run(env,"INSERT INTO audit VALUES(?,?,?,?,?,?,?)",owner,uid(),null,"GOV-DEMO-"+s.official.profile,"Aggregate quality view","planning",now());
+   return json({...report,scope:s.official});
+ }
+ if(method==="GET"&&path==="/api/government/country"){
+   requireRole(s,"government");if(url.searchParams.size)problem("No deployment-country selector is permitted.");
+   const available=countryList();
+   return json({selected:ACTIVE_COUNTRY,available,previews:available.map(c=>countryConfiguration(c.id)),notice:"Country configurations are fictional policy examples. The comparison preview does not change credentials, active law, registry or authorized geography."});
+ }
+ if(method==="GET"&&path==="/api/citizen/life-tasks"){
+   requireRole(s,"citizen");if(url.searchParams.size)problem("No alternate subject or task filter is permitted.");
+   // Read only the exact subject's triggering event labels, not clinical/financial or other personal payloads.
+   const events=await all(env,"SELECT id,citizen_id,domain,category,state,occurred_at,previous_id,CASE WHEN json_valid(payload) THEN json_object('event',json_extract(payload,'$.event')) ELSE NULL END AS payload FROM records WHERE owner=? AND citizen_id=? AND ((domain IN ('civil','hospital') AND category='Birth registration') OR (domain='civil' AND category='Civil status update'))",owner,s.ref);
+   return json({...deriveLifeTasks(events,{subjectId:s.ref,policy:ACTIVE_COUNTRY}),policy:countrySummary()});
  }
 
  if(method==="POST"&&path==="/api/citizen/name"){
@@ -333,7 +361,7 @@ export default {async fetch(req,env){
  if(method==="GET"&&path==="/api/org/corrections"){requireRole(s,"organization");return json({corrections:await all(env,"SELECT id,record_id,reason,status,resolution,created_at FROM corrections WHERE owner=? AND org_id=? ORDER BY created_at DESC",owner,s.ref)});}
  if(method==="POST"&&path==="/api/org/correction"){requireRole(s,"organization");const b=await readBody(req),decision=b.decision;if(!["resolved","declined"].includes(decision))problem("Invalid decision.");const reason=validText(b.reason,"Resolution or reason",400);const x=await one(env,"SELECT citizen_id,status,record_id FROM corrections WHERE owner=? AND id=? AND org_id=?",owner,b.id,s.ref);if(!x||x.status!=="pending")problem("Request unavailable.",404);if(decision==="resolved"&&!await one(env,"SELECT id FROM records WHERE owner=? AND org_id=? AND previous_id=?",owner,s.ref,x.record_id))problem("Issue a corrected record version before resolving this request.",409);const result=await env.DB.batch([q(env,"UPDATE corrections SET status=?,resolution=? WHERE owner=? AND id=? AND org_id=? AND status='pending'",decision,reason,owner,b.id,s.ref),auditChanged(env,owner,x.citizen_id,s.ref,"Correction "+decision,s.org.type)]);if(!changed(result[0]))problem("The request changed concurrently. Refresh and retry.",409);return json({ok:true});}
  if(method==="POST"&&path==="/api/org/birth"){
- requireRole(s,"organization");if(!["hospital","civil"].includes(s.org.type))problem("Only birth registration authorities can create identities.",403);
+ requireRole(s,"organization");if(!countryInstitutionPermitted(ACTIVE_COUNTRY.id,s.org.type,"birth"))problem("Only birth registration authorities can create identities.",403);
  const b=await readBody(req),name="",dob=date(b.dob,"Birth date"),place=validText(b.place,"Place of birth"),guardian=validText(b.guardian,"Parent or guardian name"),e=(b.deliveryMode==="Assisted offline"&&!b.email)?null:email(b.email),p=(b.deliveryMode==="Assisted offline"&&!b.phone)?null:phone(b.phone),birthRef=validText(b.birthReference,"Birth registration reference",80).toUpperCase();if(await one(env,"SELECT id FROM citizens WHERE owner=? AND birth_reference=?",owner,birthRef))problem("This birth has already been registered.",409);if(dob>new Date().toISOString().slice(0,10))problem("Birth date cannot be in the future.");const id=await allocateId(env,"NID"),activationCode=randomHex(16),d=now(),rid=uid(),invId=uid(),expires=Date.now()+24*3600000;if(b.name&&b.name.trim())problem("Hospital cannot assign the newborn legal name; the guardian names the child after activation.");const birthPayload={reference:birthRef,event:"Birth registered",place,deliveryMode:b.deliveryMode==="Assisted offline"?"Assisted offline":"Digital contact"};const birthFields={birthTime:80,facilityRegistration:120,registrationType:60,plurality:40,birthOrder:10,registeredSex:40,guardianRelationship:60,secondGuardian:120,guardianId:60,secondGuardianId:60,motherName:120,fatherName:120,locality:120,district:120,state:120,country:80,lateReason:200,attendingProfessionalRef:80,birthTimeZone:60,birthDatePrecision:40};for(const [k,max] of Object.entries(birthFields)){if(b[k])birthPayload[k]=validText(b[k],titleField(k),max);}for(const k of ["motherName","fatherName"]){if(birthPayload[k]&&(!/\p{L}/u.test(birthPayload[k])||!/^[-\p{L}\p{M} .’'·]+$/u.test(birthPayload[k])))problem("Enter a valid parent name.");}if(birthPayload.birthTime&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(birthPayload.birthTime))problem("Invalid birth time.");for(const [k,vals] of Object.entries({registrationType:["Hospital birth","Home birth","Late registration","Birth abroad","Other","Unknown"],plurality:["Single","Twins","Triplets or higher","Unknown"],registeredSex:["Female","Male","Intersex","Not specified","Unknown"],guardianRelationship:["Parent","Legal guardian","Other authorized representative"]})){if(birthPayload[k]&&!vals.includes(birthPayload[k]))problem("Invalid "+titleField(k));}if(birthPayload.birthDatePrecision&&!["Exact","Approximate"].includes(birthPayload.birthDatePrecision))problem("An unknown birth date requires alternative civil registration review.");if(["Twins","Triplets or higher"].includes(birthPayload.plurality)&&!birthPayload.birthOrder)problem("Birth order is required for multiple births.");if(birthPayload.birthOrder&&!/^[1-9]\d?$/.test(birthPayload.birthOrder))problem("Birth order must be a positive whole number.");for(const k of ["guardianId","secondGuardianId"]){if(birthPayload[k]){birthPayload[k]=citizenKey(birthPayload[k]);if(!await one(env,"SELECT id FROM citizens WHERE owner=? AND id=?",owner,birthPayload[k]))problem("Parent identity reference is not registered.");}}if(birthPayload.guardianId&&birthPayload.guardianId===birthPayload.secondGuardianId)problem("Parent identity references must be distinct.");
  const birthOps=[q(env,"INSERT INTO citizens VALUES(?,?,?,?,?,?,?,?,?,?)",owner,id,name,dob,place,guardian,e,p,birthRef,d),q(env,"INSERT INTO accounts VALUES(?,?,?,?,?,?,?,?)",owner,id.toLowerCase(),"citizen",id,null,null,1,d),q(env,"INSERT INTO records VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",owner,rid,id,s.ref,s.org.type,"Birth registration",JSON.stringify(birthPayload),dob,d,"verified",1,null),q(env,"INSERT INTO guardian_invites VALUES(?,?,?,?,?,?,?,?,?,?,?)",owner,invId,id,s.ref,await hash(activationCode),expires,"issued",maskEmail(e),maskPhone(p),d,null),await proof(env,owner,{id:rid,citizen_id:id,org_id:s.ref,domain:s.org.type,category:"Birth registration",payload:JSON.stringify(birthPayload),occurred_at:dob,created_at:d,version:1,previous_id:null}),audit(env,owner,id,s.ref,"Identity issued and invitation prepared",s.org.type)];
  const clinical={};for(const [k,max] of Object.entries({birthWeightGrams:10000,birthLengthCm:100,headCircumferenceCm:80,gestationWeeks:50,apgar1:10,apgar5:10})){if(b[k]!==undefined&&b[k]!==""){const v=String(b[k]);if(!/^\d+(\.\d{1,2})?$/.test(v)||Number(v)>max||Number(v)<0||((k==="apgar1"||k==="apgar5"||k==="birthWeightGrams")&&!/^\d+$/.test(v)))problem("Invalid "+titleField(k));clinical[k]=v;}}
@@ -342,7 +370,7 @@ export default {async fetch(req,env){
  if(Object.keys(clinical).length){if(s.org.type!=="hospital")problem("Only a hospital can attest newborn clinical observations.",403);const cid=uid(),pl=JSON.stringify(clinical);birthOps.push(q(env,"INSERT INTO records VALUES(?,?,?,?,?,?,?,?,?,?,?,?)",owner,cid,id,s.ref,s.org.type,"Newborn clinical observation",pl,dob,d,"verified",1,null),await proof(env,owner,{id:cid,citizen_id:id,org_id:s.ref,domain:s.org.type,category:"Newborn clinical observation",payload:pl,occurred_at:dob,created_at:d,version:1,previous_id:null}),audit(env,owner,id,s.ref,"Restricted newborn clinical observation recorded",s.org.type));}try{await env.DB.batch(birthOps);}catch(err){if(await one(env,"SELECT id FROM citizens WHERE owner=? AND birth_reference=?",owner,birthRef))problem("This birth has already been registered. Use the existing birth reference; do not register again.",409);throw err;}
  return json({ok:true,id,activationCode,expiresAt:new Date(expires).toISOString(),emailMask:maskEmail(e),phoneMask:maskPhone(p),notice:"One-time activation code; simulated delivery only. Copy it once for the fictional guardian. No email or SMS is sent."},201);}
  if(method==="POST"&&path==="/api/org/record"){
- requireRole(s,"organization");const b=await readBody(req),type=s.org.type,definition=types[type];if(!definition||type==="hospital")problem("This institution cannot issue this record type.",403);
+ requireRole(s,"organization");const b=await readBody(req),type=s.org.type,definition=types[type];if(!definition||!countryInstitutionPermitted(ACTIVE_COUNTRY.id,type,"record"))problem("This institution cannot issue this record type.",403);
  if(b.domain&&b.domain!==type)problem("You can only issue records for your institution's authorized domain.",403);
  const id=citizenKey(b.citizenId),occur=date(b.occurredAt,"Event date"),payload={};if(occur>new Date().toISOString().slice(0,10))problem("Event date cannot be after today.");
  const person=await one(env,"SELECT id,dob FROM citizens WHERE owner=? AND id=?",owner,id);if(!person)problem("Citizen not found.",404);if(occur<person.dob)problem("An event cannot occur before the person was born.");

@@ -45,3 +45,7 @@ npm test
 The model tests cover all 7 × 6 × 5 = 210 jurisdiction/domain/year combinations, strict selectors, reproducibility, backtest metadata, scenario ordering, capacity and anomaly boundaries, sparse/complementary suppression and aggregate shape. The government API tests enforce negative role/domain/jurisdiction/cross-tenant access, logout, current-workspace count suppression, exclusion of revoked records and no fixture overwrite. The Playwright government scenario exercises distinct sign-in, scope, report/year controls, chart/table, dark mode and desktop/mobile layout.
 
 For actual run outcomes use [GitHub Actions](https://github.com/NarendraKadam1801/Avirat-Platform/actions). None of these local or synthetic tests certify national-scale performance, privacy, public-health efficacy or legal compliance.
+
+## Connected planning additions
+
+The Government report now includes a deterministic intelligence brief and a bounded hypothetical education capacity/cost simulator. The national scope also has a distinct current workspace trust/data-quality report with complementary suppression. Country-policy metadata is versioned and the second fictional example is configuration-only. Citizen life tasks use the same default country review thresholds without changing authoritative records. See [the connected intelligence and lifecycle workflow](intelligence-lifecycle.md) for API boundaries, assumptions and tests.
